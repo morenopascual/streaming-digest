@@ -50,9 +50,6 @@ body.select-mode .card:hover{background:#f0f6ff}
 .btn-save:disabled{opacity:.5;cursor:default}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:100;white-space:nowrap}
 .toast.show{opacity:1}
-.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px}
-.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
-.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
 </style>
 <style>
 /* ── Header layout ── */
@@ -88,7 +85,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="site-header">
   <div>
     <h1>Digest Streaming &amp; VOD</h1>
-    <p>30/11/2026 &nbsp;·&nbsp; Atresmedia</p>
+    <p>02/12/2026 &nbsp;·&nbsp; Atresmedia</p>
   </div>
   <div style="display:flex;gap:8px;flex-shrink:0">
     <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
@@ -102,28 +99,22 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 <div class="toast" id="toast"></div>
 
-<div class="save-bar" id="save-bar">
-  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
-  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
-</div>
-<div class="toast" id="toast"></div>
-
 <div class="container">
 
 <div class="section">
 <div class="section-label" style="color:#2980b9">PLATAFORMAS Y SECTOR</div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #2980b9">Netflix sigue fuerte: 'Percy Jackson' S3 suma 13M horas en 10 días</div>
-<a class="card" href="https://variety.com/2026/tv/news/percy-jackson-season-3-ratings-1236961179/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left:3px solid #2980b9">CJ ENM y Singapur acuerdan $38M en inversión audiovisual en ATF</div>
+<a class="card" href="https://variety.com/2026/tv/markets-festivals/cj-enm-singapore-38-million-pact-asia-tv-forum-1236961710/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">'Percy Jackson' Season 3 Hits 13 Million Hours Watched in 10 Days</div>
+<div class="card-title">CJ ENM, Singapore Unveil $38 Million TV Pact, New Post-Production Grant as Asia TV Forum Opens</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/tv/news/percy-jackson-season-3-ratings…</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">variety.com/2026/tv/markets-festivals/cj-enm-singapore-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -132,34 +123,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #2980b9">Netflix & Shondaland desarrollan 'Just For You' tras batalla de seis ofertas</div>
-<a class="card" href="https://deadline.com/2026/11/netflix-shondaland-just-for-you-dani-bernfeld-short-story-1237234992/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left:3px solid #2980b9">CJ ENM expande alcance en Norteamérica con canales FAST y hubs Tving</div>
+<a class="card" href="https://variety.com/2026/tv/markets-festivals/cj-enm-mainstream-north-america-fast-growth-tving-hubs-1236961719/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Netflix & Shondaland Developing 'Just For You' Series Based On Dani Bernfeld Short Story</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">deadline.com/2026/11/netflix-shondaland-just-for-you-da…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #2980b9">Amazon MGM: 'The Summer I Turned Pretty' llegará a cines en junio 2027</div>
-<a class="card" href="https://variety.com/2026/film/news/the-summer-i-turned-pretty-the-movie-release-date-theaters-1236960794/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'The Summer I Turned Pretty: The Movie' to Release in Theaters in Summer 2027</div>
+<div class="card-title">CJ ENM Sets Sights on Mainstream North America as It Expands FAST Channels and Tving Hubs Abroad (EXCLUSIVE)</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/film/news/the-summer-i-turned-pretty-t…</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">variety.com/2026/tv/markets-festivals/cj-enm-mainstream…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -168,16 +141,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #2980b9">ZDF amplía oferta on-demand en Joyn tras acuerdo de distribución</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/11/30/zdf-adds-on-demand-content-to-joyn-following-distribution-deal/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left:3px solid #2980b9">Skydance y IMDA impulsan historias locales al mercado internacional</div>
+<a class="card" href="https://variety.com/2026/tv/markets-festivals/pirates-of-the-caribbean-writer-skydance-singapore-stories-1236962685/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">ZDF adds on-demand content to Joyn following distribution deal</div>
+<div class="card-title">'Pirates of the Caribbean' Writer Stuart Beattie and the Filmmakers Behind Skydance-Selected Singapore Projects on Taking Local Stories Global</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">broadbandtvnews.com/2026/11/30/zdf-adds-on-demand-conte…</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">variety.com/2026/tv/markets-festivals/pirates-of-the-ca…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -186,16 +159,52 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #2980b9">Michael De Luca y Pam Abdy lideran nueva división de producción en Netflix</div>
-<a class="card" href="https://deadline.com/2026/11/michael-de-luca-pam-abdy-netflix-1237235396/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left:3px solid #2980b9">Skydance DTC presenta nuevo liderazgo; seis ejecutivos dejan la compañía</div>
+<a class="card" href="https://deadline.com/2026/12/skydance-jeff-cusson-communications-dtc-leadership-layoffs-1237235503/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Michael De Luca & Pam Abdy Head To Netflix To Lead New Production Label</div>
+<div class="card-title">Skydance DTC Communications Chief Jeff Cusson Unveils Leadership Team, Six Executives To Depart</div>
 <div class="card-meta">
-<span class="card-source">Deadline</span>
+<span class="card-source">Deadline Hollywood</span>
 <span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">deadline.com/2026/11/michael-de-luca-pam-abdy-netflix-1…</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">deadline.com/2026/12/skydance-jeff-cusson-communication…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #2980b9">Davita Scarlett asciende a co-showrunner de 'The Gilded Age' en temporada 5</div>
+<a class="card" href="https://deadline.com/2026/12/the-gilded-age-showrunner-davita-scarlett-season-5-sonja-warfield-1237237787/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">'The Gilded Age' Shakes Up Showrunner Ranks: Davita Scarlett Elevated To Co-Showrunner For Season 5</div>
+<div class="card-meta">
+<span class="card-source">Deadline – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">deadline.com/2026/12/the-gilded-age-showrunner-davita-s…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #2980b9">Fuse Media adquiere mitú, sumando alcance social a su negocio de streaming</div>
+<a class="card" href="https://www.adweek.com/media/fuse-media-acquires-mitu/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">Fuse Media Acquires mitú, Adding Social Reach to Its Streaming Business</div>
+<div class="card-meta">
+<span class="card-source">Adweek</span>
+<span class="card-sep">·</span>
+<span class="card-date">1 dic</span>
+<span class="card-url">adweek.com/media/fuse-media-acquires-mitu/</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -209,16 +218,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#e74c3c">MEDIOS Y TELEVISIÓN</div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">Paul McGuinness, manager legendario de U2, fallece a los 75 años</div>
-<a class="card" href="https://variety.com/2026/music/news/paul-mcguiness-dead-u2-manager-1236961145/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left:3px solid #e74c3c">'Phony' en Hulu: creadores revelan giro final de la temporada 1</div>
+<a class="card" href="https://variety.com/2026/tv/news/phone-finale-parallel-universe-sonny-dead-body-1236961065/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Longtime U2 Manager Paul McGuinness Dies at 75: 'We Owe Him So Much'</div>
+<div class="card-title">'Phony' Creator on the Finale's Mind-Bending Twist, That Dead Body and How They Landed [SPOILER] to Play Sonny's Dad</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/music/news/paul-mcguiness-dead-u2-mana…</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">variety.com/2026/tv/news/phone-finale-parallel-universe…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -227,16 +236,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">'Dunbar': thriller médico de ABC en desarrollo con productor de SVU</div>
-<a class="card" href="https://variety.com/2026/tv/news/dunbar-medical-thriller-series-abc-1236960401/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left:3px solid #e74c3c">'Clashing Through the Snow': director moderniza la rom-com navideña en Prime Video</div>
+<a class="card" href="https://variety.com/2026/tv/news/clashing-through-the-snow-prime-video-director-cameos-1236962245/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Dunbar' Medical Thriller Series in the Works at ABC (EXCLUSIVE)</div>
+<div class="card-title">'Clashing Through the Snow' Director on Modernizing the Holiday Rom-Com, Those Surprise Celeb Cameos and Why Casting 'Multi-Generational' Talent Was So Important</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/tv/news/dunbar-medical-thriller-series…</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">variety.com/2026/tv/news/clashing-through-the-snow-prim…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -245,160 +254,196 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">Naomi Watts, Sam Worthington y George Miller integran jurado de Tropfest 2027</div>
-<a class="card" href="https://variety.com/2026/film/festivals/naomi-watts-sam-worthington-george-miller-tropfest-2027-jury-1236960663/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left:3px solid #e74c3c">Brittany Snow relata experiencia incómoda en escena de sexo durante rodaje</div>
+<a class="card" href="https://variety.com/2026/tv/news/brittany-snow-sex-scene-actor-deodorant-1236962899/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Naomi Watts, Sam Worthington and George Miller Join Rose Byrne on Australia's Tropfest 2027 Jury (EXCLUSIVE)</div>
+<div class="card-title">Brittany Snow Once Filmed a Sex Scene With an Actor Who 'Didn't Believe in Deodorant': It Was So 'Challenging' the 'Wardrobe Department Had to Get Involved'</div>
+<div class="card-meta">
+<span class="card-source">Variety – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">variety.com/2026/tv/news/brittany-snow-sex-scene-actor-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">'My Favorite Murder' en HBO: podcast de crímenes llega a la pantalla</div>
+<a class="card" href="https://www.hollywoodreporter.com/tv/tv-reviews/my-favorite-murder-review-hbo-podcast-1236766644/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'My Favorite Murder' Review: Karen Kilgariff and Georgia Hardstark's Podcast Gets an HBO Showcase That's Mostly for Murderinos</div>
+<div class="card-meta">
+<span class="card-source">The Hollywood Reporter</span>
+<span class="card-sep">·</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">hollywoodreporter.com/tv/tv-reviews/my-favorite-murder-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">Channel 4 retira documental de Huw Edwards dos horas antes del estreno</div>
+<a class="card" href="https://deadline.com/2026/12/channel-4-drops-huw-edwards-documentary-backlash-bbc-1237237438/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Channel 4 Pulls Huw Edwards Documentary After Fierce Backlash</div>
+<div class="card-meta">
+<span class="card-source">Deadline – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">1 dic</span>
+<span class="card-url">deadline.com/2026/12/channel-4-drops-huw-edwards-docume…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">'The Land': Dan Fogelman lleva Shakepeare al NFL en Hulu</div>
+<a class="card" href="https://deadline.com/2026/12/the-land-hulu-chris-meloni-dan-fogelman-nfl-super-bowl-1237237264/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'The Land' Creator Dan Fogelman And Star Chris Meloni On How They "Put Shakespeare Into The NFL"</div>
+<div class="card-meta">
+<span class="card-source">Deadline – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">1 dic</span>
+<span class="card-url">deadline.com/2026/12/the-land-hulu-chris-meloni-dan-fog…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">'Pride & Prejudice' Netflix: premiere en Londres con Corrin y Lowden</div>
+<a class="card" href="https://deadline.com/gallery/pride-prejudice-series-premiere-red-carpet-photos-netflix/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Pride & Prejudice' Series Premiere Red Carpet Photos: Jack Lowden, Emma Corrin, Rufus Sewell, Olivia Colman & More</div>
+<div class="card-meta">
+<span class="card-source">Deadline – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">deadline.com/gallery/pride-prejudice-series-premiere-re…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">'Power: Legacy' añade a Carmela Zumbado y Chloe Bailey como regulares</div>
+<a class="card" href="https://deadline.com/2026/12/power-legacy-series-regulars-carmela-zumbado-chloe-bailey-1237237615/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Power: Legacy' Sets Return Of Carmela Zumbado As Series Regular Alongside Chloe Bailey, Alexander Hodge, Alice Hewkin & Anthony Lee Medina</div>
+<div class="card-meta">
+<span class="card-source">Deadline – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">1 dic</span>
+<span class="card-url">deadline.com/2026/12/power-legacy-series-regulars-carme…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">'The Drop: A Snowfall Saga' renovada para temporada 2 en FX</div>
+<a class="card" href="https://deadline.com/2026/12/the-drop-a-snowfall-saga-renewed-season-2-fx-1237237585/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'The Drop: A Snowfall Saga' Renewed For Season 2 At FX</div>
+<div class="card-meta">
+<span class="card-source">Deadline – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">1 dic</span>
+<span class="card-url">deadline.com/2026/12/the-drop-a-snowfall-saga-renewed-s…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">Dove Cameron se une a 'The Hunting Wives' S3 de Netflix</div>
+<a class="card" href="https://deadline.com/2026/12/dove-cameron-the-hunting-wives-season-3-cast-1237237270/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Dove Cameron Joins 'The Hunting Wives' Season 3</div>
+<div class="card-meta">
+<span class="card-source">Deadline – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">1 dic</span>
+<span class="card-url">deadline.com/2026/12/dove-cameron-the-hunting-wives-sea…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">'The Hunting Wives' S2 debuta con 4.2M visualizaciones en Thanksgiving</div>
+<a class="card" href="https://deadline.com/2026/12/the-hunting-wives-season-2-premiere-viewership-netflix-1237237527/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'The Hunting Wives' Season 2 Debuts To 4.2 Million Views Over Thanksgiving Weekend</div>
+<div class="card-meta">
+<span class="card-source">Deadline – TV</span>
+<span class="card-sep">·</span>
+<span class="card-date">1 dic</span>
+<span class="card-url">deadline.com/2026/12/the-hunting-wives-season-2-premier…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">Frontline lanza 'One in a Million' en YouTube antes de PBS</div>
+<a class="card" href="https://deadline.com/2026/12/frontline-raney-aronson-rath-one-in-a-million-documentary-1237237880/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Doc Talk Podcast: 'Frontline' Chief Raney Aronson-Rath On Oscar Contender 'One In A Million' And Turning PBS Series Into YouTube Juggernaut</div>
+<div class="card-meta">
+<span class="card-source">Deadline Hollywood</span>
+<span class="card-sep">·</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">deadline.com/2026/12/frontline-raney-aronson-rath-one-i…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left:3px solid #e74c3c">Nadech Kugimiya en 'The Lotto Bunco': thriller tailandés sobre estafa de lotería</div>
+<a class="card" href="https://variety.com/2026/film/markets-festivals/death-whisperer-star-thai-heist-thriller-lotto-bunco-1236962826/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Death Whisperer' Star Nadech Kugimiya Plays a Lottery Con Man in Thai Heist Thriller 'The Lotto Bunco' (EXCLUSIVE)</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/film/festivals/naomi-watts-sam-worthin…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">Crime thriller 'Dead Women Talking' distribuido por Bavaria Media en Content London</div>
-<a class="card" href="https://variety.com/2026/tv/global/dead-women-bavaria-media-international-content-london-1236961050/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Crime Thriller 'Dead Women Talking' Picked Up by Bavaria Media Intl. Ahead of Content London (EXCLUSIVE)</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/tv/global/dead-women-bavaria-media-int…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">Russell Brand lee la Biblia "en voz alta a los pájaros" en prisión, según su esposa</div>
-<a class="card" href="https://variety.com/2026/tv/global/russell-brand-reading-bible-birds-prison-wife-1236960797/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Russell Brand Has Been Reading the Bible 'Out Loud to Birds' in Prison, His Wife Says</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/tv/global/russell-brand-reading-bible-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">Documental de Huw Edwards en Channel 4 genera más polémica antes del estreno (1 dic)</div>
-<a class="card" href="https://variety.com/2026/tv/global/huw-edwards-doc-backlash-mp-warns-sex-offenders-encouraged-1236960762/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Huw Edwards Doc Faces Further Backlash as U.K. MP Warns Other Sex Offenders Could Be 'Encouraged' by It</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/tv/global/huw-edwards-doc-backlash-mp-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">Carrie Coon y Morgan Spector analizan la cena presidencial fallida en 'The Gilded Age' S4</div>
-<a class="card" href="https://variety.com/2026/tv/news/carrie-coon-morgan-spector-gilded-age-dinner-1236960517/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'The Gilded Age' Stars Carrie Coon and Morgan Spector Break Down That Disastrous Presidential Dinner: 'It's Devastating for Her'</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/tv/news/carrie-coon-morgan-spector-gil…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">'Amores Perros' vuelve en formato vertical como microdrama</div>
-<a class="card" href="https://variety.com/2026/tv/global/amores-perros-goes-vertical-medellin-1236960559/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'Amores Perros' Goes Vertical</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/tv/global/amores-perros-goes-vertical-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">'Landman' S3: David Chokachi se une como guest star</div>
-<a class="card" href="https://variety.com/2026/tv/news/landman-season-3-cast-david-chokachi-guest-star-1236960875/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'Landman' Season 3 Adds 'Baywatch' Alum David Chokachi in Guest Star Role (EXCLUSIVE)</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">variety.com/2026/tv/news/landman-season-3-cast-david-ch…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">Andrew Stanley: debut especial en YouTube via Nateland Entertainment (4 dic)</div>
-<a class="card" href="https://deadline.com/2026/11/andrew-stanley-comedian-special-youtube-1237235392/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'It's A Miracle': Comedian Andrew Stanley Sets Debut Special With Nateland Entertainment</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">deadline.com/2026/11/andrew-stanley-comedian-special-yo…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #e74c3c">Morfydd Clark en 'Making Noise': biopic de la percusionista Evelyn Glennie</div>
-<a class="card" href="https://deadline.com/2026/11/morfydd-clark-begins-making-noise-about-dame-evelyn-glennie-1237235383/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Morfydd Clark Underway On 'Making Noise' About Solo Percussionist Evelyn Glennie; Co-Stars Revealed With Barbara Broccoli Among Producers</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">deadline.com/2026/11/morfydd-clark-begins-making-noise-…</span>
+<span class="card-date">2 dic</span>
+<span class="card-url">variety.com/2026/film/markets-festivals/death-whisperer…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -409,19 +454,19 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="section">
-<div class="section-label" style="color:#f39c12">CTV</div>
+<div class="section-label" style="color:#f39c12">PUBLICIDAD</div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #f39c12">O2 Slovakia expande alcance TV con lanzamiento VIDAA smart TV</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/11/30/o2-slovakia-expands-tv-reach-with-vidaa-smart-tv-launch/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left:3px solid #f39c12">The Trade Desk lanza Open Measurement para mejorar ROI publicitario</div>
+<a class="card" href="https://digiday.com/media-buying/the-trade-desk-debuts-open-measurement-hoping-it-will-move-the-needle-on-where-advertisers-spend-should-go/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
-<div class="card-title">O2 Slovakia expands TV reach with VIDAA smart TV launch</div>
+<div class="card-title">The Trade Desk debuts Open Measurement, hoping it will move the needle on where advertisers' spend should go</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Digiday</span>
 <span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">broadbandtvnews.com/2026/11/30/o2-slovakia-expands-tv-r…</span>
+<span class="card-date">1 dic</span>
+<span class="card-url">digiday.com/media-buying/the-trade-desk-debuts-open-mea…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -430,52 +475,8 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left:3px solid #f39c12">HbbTV Barcelona: avances en medición de audiencia y publicidad addressable</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/11/30/barcelona-symposium-hbbtv-advances-audience-measurement-and-addressable-advertising/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
-<div class="card-body">
-<div class="card-title">Barcelona Symposium: HbbTV advances audience measurement and addressable advertising</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">broadbandtvnews.com/2026/11/30/barcelona-symposium-hbt…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-</div>
-
-<div class="section">
-<div class="section-label" style="color:#9b59b6">IA</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #9b59b6">Sky News lanza 'Ask Sky News': búsqueda conversacional impulsada por IA</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/11/30/sky-news-launches-ai-powered-conversational-search/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
-<div class="card-body">
-<div class="card-title">Sky News launches AI-powered conversational search</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">30 nov</span>
-<span class="card-url">broadbandtvnews.com/2026/11/30/sky-news-launches-ai-pow…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left:3px solid #9b59b6">Condé Nast firma acuerdo de licencia de IA con Meta</div>
-<a class="card" href="https://digiday.com/media/conde-nast-strikes-ai-licensing-deal-with-meta/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
-<div class="card-body">
-<div class="card-title">
+<div class="group-title" style="border-left:3px solid #f39c12">Costos de anuncios CTV suben 20% en Q3 tras ajuste de calidad</div>
+<a class="card" href="https://digiday.com/media-buying/ad-tech-briefing-ctv-ad-costs-rose-nearly-20-in-q3-after-adjusting-for-quality/?utm_campaign=digidaydis&utm_medium=
 <script>
 /* ── Añadir card-check a todas las cards que no lo tengan ── */
 document.querySelectorAll('.card').forEach(function(card) {
