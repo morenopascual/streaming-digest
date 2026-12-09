@@ -50,6 +50,9 @@ body.select-mode .card:hover{background:#f0f6ff}
 .btn-save:disabled{opacity:.5;cursor:default}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:100;white-space:nowrap}
 .toast.show{opacity:1}
+.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px}
+.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
+.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
 </style>
 <style>
 /* ── Header layout ── */
@@ -85,7 +88,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="site-header">
   <div>
     <h1>Digest Streaming &amp; VOD</h1>
-    <p>08/12/2026 &nbsp;·&nbsp; Atresmedia</p>
+    <p>09/12/2026 &nbsp;·&nbsp; Atresmedia</p>
   </div>
   <div style="display:flex;gap:8px;flex-shrink:0">
     <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
@@ -98,22 +101,64 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
   <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
 </div>
 <div class="toast" id="toast"></div>
+
+<div class="save-bar" id="save-bar">
+  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
+  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
+</div>
+<div class="toast" id="toast"></div>
 <div class="container">
 
 <div class="section">
 <div class="section-label" style="color:#2980b9">PLATAFORMAS Y SECTOR</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Skydance enfatiza que es una "historia de crecimiento" a pesar del recorte de costos</div>
-<a class="card" href="https://deadline.com/2026/12/skydance-david-ellison-ynon-kreiz-cost-cutting-growth-1237244203/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Amazon revela planes de expansión: más shows, decisiones rápidas y posible serie de James Bond</div>
+<a class="card" href="https://variety.com/2026/tv/news/amazon-tv-peter-friedlander-more-shows-quick-decisions-1236970126/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Skydance's Ynon Kreiz Says Despite All The Cost Cutting Talk, "Ultimately This Is A Growth Story"</div>
+<div class="card-title">Amazon TV Boss Peter Friedlander Reveals His Plans: More Shows, Quicker Decisions and How a James Bond Series Is 'Not Out of the Question'</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">variety.com/2026/tv/news/amazon-tv-peter-friedlander-mo…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">Ebon Moss-Bachrach se une a "The Corrections" en Netflix junto a Meryl Streep</div>
+<a class="card" href="https://variety.com/2026/tv/news/ebon-moss-bachrach-the-corrections-series-netflix-1236970422/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">Ebon Moss-Bachrach Joins 'The Corrections' Series at Netflix</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">variety.com/2026/tv/news/ebon-moss-bachrach-the-correct…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">Apple desarrolla "Unbridaled": comedia romántica con Adele Lim como directora</div>
+<a class="card" href="https://deadline.com/2026/12/adele-lim-direct-unbridaled-film-apple-1237244441/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">Adele Lim Tapped To Direct New Rom-Com 'Unbridaled' In Development At Apple</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">deadline.com/2026/12/skydance-david-ellison-ynon-kreiz…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">deadline.com/2026/12/adele-lim-direct-unbridaled-film-a…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -122,142 +167,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Skydance puede competir con YouTube en espectadores, afirma Ynon Kreiz</div>
-<a class="card" href="https://www.hollywoodreporter.com/business/business-news/ynon-kreiz-skydance-vs-youtube-david-ellison-talks-ai-1236772112/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Amazon MGM añade Kieron Moore, Michael Bradway y David Mazouz a "Butcher &amp; Blackbird"</div>
+<a class="card" href="https://deadline.com/2026/12/butcher-and-blackbird-movie-cast-adds-three-1237245981/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Ynon Kreiz Says Skydance "Can Compete With YouTube" in Viewers</div>
-<div class="card-meta">
-<span class="card-source">The Hollywood Reporter</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">hollywoodreporter.com/business/business-news/ynon-kreiz…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">David Ellison de Skydance: Warner Bros. no ajustaba presupuestos de películas a audiencia</div>
-<a class="card" href="https://variety.com/2026/film/news/skydance-david-ellison-warner-bros-mistakes-budget-1236968697/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Skydance's David Ellison Says One of Warner Bros.' 'Mistakes' Was Not Matching Movie Budgets to 'Addressable Audience'</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/film/news/skydance-david-ellison-warne…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix: "The Corrections" suma a Alden Ehrenreich junto a Meryl Streep y Kevin Kline</div>
-<a class="card" href="https://variety.com/2026/tv/news/alden-ehrenreich-the-corrections-netflix-1236969009/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Alden Ehrenreich Joins Meryl Streep, Kevin Kline in 'The Corrections' at Netflix</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/tv/news/alden-ehrenreich-the-correctio…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">"Outlander: Blood of My Blood" renovada para temporada 3 en Starz</div>
-<a class="card" href="https://variety.com/2026/tv/news/outlander-blood-of-my-blood-renewed-season-3-starz-1236968987/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'Outlander: Blood of My Blood' Renewed for Season 3 at Starz</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/tv/news/outlander-blood-of-my-blood-re…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix: "Joseph of Egypt" limitada anuncia fecha de estreno para mayo 2027</div>
-<a class="card" href="https://variety.com/2026/tv/news/joseph-of-egypt-limited-series-amazon-release-date-1236968878/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'Joseph of Egypt' Limited Series From 'The Chosen' Team Sets Amazon Release Date</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/tv/news/joseph-of-egypt-limited-series…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Disney+: Contenido original de "Disney Dreamlight Valley", Fortnite y "Marvel Rivals"</div>
-<a class="card" href="https://variety.com/2026/tv/news/disney-plus-dreamlight-valley-fortnite-marvel-rivals-content-1236968639/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Disney+ Launches Original Content From Popular 'Disney Dreamlight Valley,' 'Fortnite' and 'Marvel Rivals' Gamers</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/tv/news/disney-plus-dreamlight-valley-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">NBC: Pilot de "Dig" con Amy Poehler se emitirá en canal abierto el 17 dic</div>
-<a class="card" href="https://variety.com/2026/tv/news/dig-pilot-airing-on-nbc-1236968847/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'Dig' Pilot to Get Special Airing on NBC</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/tv/news/dig-pilot-airing-on-nbc-123696…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix: "Dad's House" animada para adultos estrenos el 8 de enero</div>
-<a class="card" href="https://deadline.com/2026/12/dads-house-animated-series-release-date-netflix-trailer-1237243840/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'Dad's House' Adult Animated Series Sets Netflix Release Date, Unveils Trailer</div>
+<div class="card-title">Kieron Moore, Michael Bradway &amp; David Mazouz Latest To Join Amazon MGM's 'Butcher &amp; Blackbird'</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">deadline.com/2026/12/dads-house-animated-series-release…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">deadline.com/2026/12/butcher-and-blackbird-movie-cast-a…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -266,16 +185,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix: Docuserie sobre la muerte misteriosa de Rebecca Zahau</div>
-<a class="card" href="https://deadline.com/2026/12/netflix-doc-rebecca-zahau-death-body-at-the-mansion-1237244173/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">YouTube implementa miniaturas dinámicas personalizadas por usuario</div>
+<a class="card" href="https://www.theverge.com/streaming/1053263/youtube-dynamic-different-thumbnails" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Netflix Making Doc Series About Mysterious Death Of Rebecca Zahau</div>
+<div class="card-title">YouTube now shows different thumbnails to different people</div>
 <div class="card-meta">
-<span class="card-source">Deadline</span>
+<span class="card-source">The Verge</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">deadline.com/2026/12/netflix-doc-rebecca-zahau-death-bo…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">theverge.com/streaming/1053263/youtube-dynamic-differen…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -284,52 +203,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix: Expande oferta familiar con películas, series y juegos nuevos</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/08/netflix-expands-family-offering-with-new-films-series-and-games/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">BBC deepwatch lanza primeros encargos originales para YouTube</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/09/bbc-deepwatch-launches-first-original-youtube-commissions/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Netflix expands family offering with new films, series and games</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/08/netflix-expands-family-o…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Vevo cierra operaciones tras 17 años de servicio</div>
-<a class="card" href="https://variety.com/2026/music/news/vevo-shutting-down-music-video-platform-closing-1236968966/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Vevo Shutting Down: Music Video Hosting Service to End Operations After 17 Years</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/music/news/vevo-shutting-down-music-vi…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">RTL Deutschland agrupa RTL+ con WOW Live-Sport por €34,99/mes</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/08/rtl-deutschland-bundles-rtl-with-wow-live-sports-for-e34-99-per-month/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">RTL Deutschland bundles RTL+ with WOW live sports for €34.99 per month</div>
+<div class="card-title">BBC deepwatch launches first original YouTube commissions</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/08/rtl-deutschland-bundles-…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/09/bbc-deepwatch-launches-f…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -338,34 +221,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">BBC iPlayer acerca brecha a Netflix en clasificación de streaming en UK</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/08/bbc-iplayer-closes-gap-on-netflix-in-uk-streaming-rankings/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Microdramas de Europa del Este pronostican aumento de ingresos del 220%</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/09/eastern-european-microdrama-revenues-forecast-to-surge-220/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">BBC iPlayer closes gap on Netflix in UK streaming rankings</div>
+<div class="card-title">Eastern European microdrama revenues forecast to surge 220%</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/08/bbc-iplayer-closes-gap-o…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Usuarios streaming se aferran a sus suscripciones, baja rotación a 3 años</div>
-<a class="card" href="https://www.hollywoodreporter.com/business/business-news/streaming-subscription-signups-churn-fall-2026-data-update-1236771905/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Streaming Users Are Really Settling Into Their Subscription Choices</div>
-<div class="card-meta">
-<span class="card-source">The Hollywood Reporter</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">hollywoodreporter.com/business/business-news/streaming-…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/09/eastern-european-microdr…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -379,16 +244,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#e74c3c">MEDIOS Y TELEVISIÓN</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">HBO: Tráiler final de "Harry Potter" revela primeras imágenes de Peeves y Fluffy</div>
-<a class="card" href="https://variety.com/2026/tv/global/harry-potter-series-final-trailer-peeves-poltergeist-fluffy-dog-1236968804/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Harris Faulkner lanza show de YouTube independiente enfocado en fe</div>
+<a class="card" href="https://variety.com/2026/tv/news/harris-faulkner-fox-news-indie-youtube-show-faith-1236970684/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Harry Potter' Series Final Trailer Reveals First Look at Peeves the Poltergeist, Fluffy the Three-Headed Dog and More</div>
+<div class="card-title">Harris Faulkner, Fox News Mainstay, Will Launch Indie YouTube Show Focused on Faith</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/tv/global/harry-potter-series-final-tr…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">variety.com/2026/tv/news/harris-faulkner-fox-news-indie…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -397,16 +262,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Netflix: "The Body" ayuda a Sofia Wylie a superar su infancia como estrella</div>
-<a class="card" href="https://www.hollywoodreporter.com/tv/tv-features/sofia-wylie-feature-interview-the-body-1236771691/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Javier Pons será presidente de Telemundo; Luis Fernández prepara salida</div>
+<a class="card" href="https://variety.com/2026/tv/news/javier-pons-telemundo-presdient-luis-fernandez-readies-exit-1236970542/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">The Rebirth of Sofia Wylie: How 'The Body' Helped the Actress Leave Child Stardom Behind</div>
+<div class="card-title">Javier Pons Will Become President of Telemundo as Chairman Luis Fernández Readies Exit</div>
 <div class="card-meta">
-<span class="card-source">The Hollywood Reporter</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">hollywoodreporter.com/tv/tv-features/sofia-wylie-featur…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">variety.com/2026/tv/news/javier-pons-telemundo-presdien…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -415,16 +280,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">YouTube supera a radiodifusores gratuitos en audiencia en Big Five europeos</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/08/meta-tiktok-and-youtube-to-take-72-of-video-advertising-by-2031/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Scott Clifton regresa a "General Hospital" tras 17 años en "The Bold and the Beautiful"</div>
+<a class="card" href="https://variety.com/2026/tv/news/general-hospital-scott-clifton-returns-leaving-bold-and-beautiful-1236970289/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Meta, TikTok and YouTube to take 72% of video advertising by 2031</div>
+<div class="card-title">'General Hospital': Scott Clifton to Return as Dillon Quartermaine After 17 Years on 'The Bold and the Beautiful'</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/08/meta-tiktok-and-youtube-…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">variety.com/2026/tv/news/general-hospital-scott-clifton…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -433,16 +298,106 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">ITV expande publicidad programática con Roku e Index Exchange</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/08/connected-tv-advertising-takes-centre-stage-at-nem-zagreb/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">"Marshals" lidera audiencia de otoño; CBS domina con 11 en top 20 de 35 días</div>
+<a class="card" href="https://variety.com/2026/tv/news/fall-tv-ratings-marshals-cbs-abbott-elementary-streaming-1236969660/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Connected TV advertising takes centre stage at NEM Zagreb</div>
+<div class="card-title">'Marshals' Is Fall's No. 1 Show as CBS Leads 35-Day Viewership; ABC's 'Abbott Elementary' Is Tops With Adults 18-49</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/08/connected-tv-advertising…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">variety.com/2026/tv/news/fall-tv-ratings-marshals-cbs-a…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Gen Z menos cómoda con escritores de Hollywood usando IA, según estudio</div>
+<a class="card" href="https://variety.com/2026/film/news/gen-z-least-comfortable-ai-scripts-hollywood-1236969359/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Gen Z Is Least Comfortable With Hollywood Writers Using AI, Study Shows</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">variety.com/2026/film/news/gen-z-least-comfortable-ai-s…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Lena Dunham será juez del Booker Prize 2027</div>
+<a class="card" href="https://deadline.com/2026/12/lena-dunham-a-2027-booker-prize-judge-1237245830/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Lena Dunham To Be A 2027 Booker Prize Judge</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">deadline.com/2026/12/lena-dunham-a-2027-booker-prize-ju…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">"Heated Rivalry" oficialmente termina grabación de temporadas 2 y 3</div>
+<a class="card" href="https://deadline.com/2026/12/heated-rivalry-officially-wraps-beach-behind-scenes-video-1237246085/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Heated Rivalry' Officially Wraps With Beachside Behind-The-Scenes Video: "That's A Wrap!"</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">deadline.com/2026/12/heated-rivalry-officially-wraps-be…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Fisher Stevens convenció a Justin Timberlake para hacer documental tras "Palmer"</div>
+<a class="card" href="https://deadline.com/2026/12/fisher-stevens-convinced-justin-timberlake-doc-after-palmer-1237246050/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Fisher Stevens Convinced Justin Timberlake To Make Doc After Directing Him In 'Palmer': "You Need To Tell Your Story"</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">deadline.com/2026/12/fisher-stevens-convinced-justin-ti…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Mariana di Girolamo habla de su primer rol en inglés en "Wild Horse Nine" con John Malkovich</div>
+<a class="card" href="https://deadline.com/2026/12/mariana-di-girolamo-john-malkovich-wild-horse-nine-1237234384/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Wild Horse Nine's Mariana Di Girolamo Talks Landing Her First English-Language Role Opposite John Malkovich: "Working With Him Was A Gift"</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">deadline.com/2026/12/mariana-di-girolamo-john-malkovich…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -456,16 +411,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#9b59b6">IA</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">The New York Times demanda a Elon Musk por infracción de copyright con Grok AI</div>
-<a class="card" href="https://variety.com/2026/digital/news/new-york-times-sues-elon-musk-spacex-grok-ai-1236968962/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#9b59b6">The New York Times demanda a Elon Musk por SpaceXSI copyright sobre Grok</div>
+<a class="card" href="https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#9b59b6"></div>
 <div class="card-body">
-<div class="card-title">New York Times Sues Elon Musk's SpaceX Over Grok AI, Alleging Copyright Infringement</div>
+<div class="card-title">Who's suing AI and who's signing latest: NYT sues Elon Musk's SpaceXSI for copyright infringement</div>
 <div class="card-meta">
-<span class="card-source">Variety</span>
+<span class="card-source">Press Gazette (UK)</span>
 <span class="card-sep">·</span>
 <span class="card-date">8 dic</span>
-<span class="card-url">variety.com/2026/digital/news/new-york-times-sues-elon-…</span>
+<span class="card-url">pressgazette.co.uk/platforms/news-publisher-ai-deals-la…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -474,16 +429,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">David Ellison de Skydance: "IA mejora el valor de la IP"</div>
-<a class="card" href="https://www.hollywoodreporter.com/business/business-news/ynon-kreiz-skydance-vs-youtube-david-ellison-talks-ai-1236772112/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#9b59b6">OpenAI paga a anunciantes para ayudar a ChatGPT Ads a alcanzar números del primer año</div>
+<a class="card" href="https://digiday.com/media-buying/openai-is-paying-advertisers-to-help-chatgpt-ads-hit-its-first-year-numbers/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#9b59b6"></div>
 <div class="card-body">
-<div class="card-title">David Ellison Declares: "AI enhances the value of IP"</div>
+<div class="card-title">OpenAI is paying advertisers to help ChatGPT Ads hit its first year numbers</div>
 <div class="card-meta">
-<span class="card-source">The Hollywood Reporter</span>
+<span class="card-source">Digiday</span>
 <span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">hollywoodreporter.com/business/business-news/ynon-kreiz…</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">digiday.com/media-buying/openai-is-paying-advertisers-t…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -492,7 +447,34 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">Vampire Survivors se une a lineup de juegos
+<div class="group-title" style="border-left-color:#9b59b6">Dos medios noticias pueden renovar demanda de copyright contra OpenAI sobre scraping</div>
+<a class="card" href="https://pressgazette.co.uk/media_law/two-news-outlets-lose-copyright-claim-against-openai-over-scraping-of-content/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#9b59b6"></div>
+<div class="card-body">
+<div class="card-title">Two news outlets can renew copyright claim against OpenAI over scraping of content</div>
+<div class="card-meta">
+<span class="card-source">Press Gazette (UK)</span>
+<span class="card-sep">·</span>
+<span class="card-date">8 dic</span>
+<span class="card-url">pressgazette.co.uk/media_law/two-news-outlets-lose-copy…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#9b59b6">AI en periodismo: tracker de escándalos y errores</div>
+<a class="card" href="https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#9b59b6"></div>
+<div class="card-body">
+<div class="card-title">AI in journalism: Live tracker of scandals and mistakes</div>
+<div class="card-meta">
+<span class="card-source">Press Gazette (UK)</span>
+<span class="card-sep">·</span>
+<span class="card-date">8 dic</span>
+<span class="card-url
 <script>
 /* ── Añadir card-check a todas las cards que no lo tengan ── */
 document.querySelectorAll('.card').forEach(function(card) {
