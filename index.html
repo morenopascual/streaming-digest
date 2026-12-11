@@ -50,9 +50,6 @@ body.select-mode .card:hover{background:#f0f6ff}
 .btn-save:disabled{opacity:.5;cursor:default}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:100;white-space:nowrap}
 .toast.show{opacity:1}
-.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px}
-.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
-.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
 </style>
 <style>
 /* ── Header layout ── */
@@ -88,7 +85,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="site-header">
   <div>
     <h1>Digest Streaming &amp; VOD</h1>
-    <p>09/12/2026 &nbsp;·&nbsp; Atresmedia</p>
+    <p>11/12/2026 &nbsp;·&nbsp; Atresmedia</p>
   </div>
   <div style="display:flex;gap:8px;flex-shrink:0">
     <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
@@ -102,27 +99,22 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 <div class="toast" id="toast"></div>
 
-<div class="save-bar" id="save-bar">
-  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
-  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
-</div>
-<div class="toast" id="toast"></div>
 <div class="container">
 
 <div class="section">
 <div class="section-label" style="color:#2980b9">PLATAFORMAS Y SECTOR</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Amazon revela planes de expansión: más shows, decisiones rápidas y posible serie de James Bond</div>
-<a class="card" href="https://variety.com/2026/tv/news/amazon-tv-peter-friedlander-more-shows-quick-decisions-1236970126/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">TelevisaUnivision nombra a Juan Pablo Newman como CEO</div>
+<a class="card" href="https://variety.com/2026/tv/news/televisaunivision-juan-pablo-newman-ceo-daniel-alegre-1236971952/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Amazon TV Boss Peter Friedlander Reveals His Plans: More Shows, Quicker Decisions and How a James Bond Series Is 'Not Out of the Question'</div>
+<div class="card-title">TelevisaUnivision Names Juan Pablo Newman CEO, Replacing Daniel Alegre</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">variety.com/2026/tv/news/amazon-tv-peter-friedlander-mo…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/2026/tv/news/televisaunivision-juan-pablo-n…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -131,16 +123,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Ebon Moss-Bachrach se une a "The Corrections" en Netflix junto a Meryl Streep</div>
-<a class="card" href="https://variety.com/2026/tv/news/ebon-moss-bachrach-the-corrections-series-netflix-1236970422/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Netflix produce documental sobre el asesinato de JonBenét Ramsey</div>
+<a class="card" href="https://variety.com/lists/murder-of-jonbenet-ramsey-cast-guide-netflix-true-crime/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Ebon Moss-Bachrach Joins 'The Corrections' Series at Netflix</div>
+<div class="card-title">'The Murder of JonBenet Ramsey' Cast Guide: Who's Who in Netflix's True Crime Series</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">variety.com/2026/tv/news/ebon-moss-bachrach-the-correct…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/lists/murder-of-jonbenet-ramsey-cast-guide-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -149,16 +141,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Apple desarrolla "Unbridaled": comedia romántica con Adele Lim como directora</div>
-<a class="card" href="https://deadline.com/2026/12/adele-lim-direct-unbridaled-film-apple-1237244441/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Lionsgate y Mediawan en negociaciones de fusión</div>
+<a class="card" href="https://variety.com/2026/film/news/lionsgate-mediawan-merger-talks-1236971681/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Adele Lim Tapped To Direct New Rom-Com 'Unbridaled' In Development At Apple</div>
+<div class="card-title">Lionsgate Studios and France's Mediawan Are in Merger Talks</div>
 <div class="card-meta">
-<span class="card-source">Deadline</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">deadline.com/2026/12/adele-lim-direct-unbridaled-film-a…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/2026/film/news/lionsgate-mediawan-merger-ta…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -167,16 +159,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Amazon MGM añade Kieron Moore, Michael Bradway y David Mazouz a "Butcher &amp; Blackbird"</div>
-<a class="card" href="https://deadline.com/2026/12/butcher-and-blackbird-movie-cast-adds-three-1237245981/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Colin Farrell protagonizará 'We Begin at the End' en Prime Video</div>
+<a class="card" href="https://variety.com/2026/tv/news/colin-farrell-prime-video-we-begin-at-the-end-adaptation-1236971066/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Kieron Moore, Michael Bradway &amp; David Mazouz Latest To Join Amazon MGM's 'Butcher &amp; Blackbird'</div>
+<div class="card-title">Colin Farrell to Star in Prime Video's A24 Adaptation of Hit Novel 'We Begin at the End'</div>
 <div class="card-meta">
-<span class="card-source">Deadline</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">deadline.com/2026/12/butcher-and-blackbird-movie-cast-a…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/2026/tv/news/colin-farrell-prime-video-we-b…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -185,16 +177,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">YouTube implementa miniaturas dinámicas personalizadas por usuario</div>
-<a class="card" href="https://www.theverge.com/streaming/1053263/youtube-dynamic-different-thumbnails" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Sarah Pidgeon se une a 'The Corrections' en Netflix con Meryl Streep</div>
+<a class="card" href="https://variety.com/2026/tv/news/love-story-sarah-pidgeon-the-corrections-series-netflix-1236970738/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">YouTube now shows different thumbnails to different people</div>
+<div class="card-title">'Love Story' Star Sarah Pidgeon Joins 'The Corrections' Series at Netflix</div>
 <div class="card-meta">
-<span class="card-source">The Verge</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">theverge.com/streaming/1053263/youtube-dynamic-differen…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/2026/tv/news/love-story-sarah-pidgeon-the-c…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -203,16 +195,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">BBC deepwatch lanza primeros encargos originales para YouTube</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/09/bbc-deepwatch-launches-first-original-youtube-commissions/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Disney nombra a Jennifer Prince como Head of Commercial Partnerships</div>
+<a class="card" href="https://variety.com/2026/biz/news/disney-jennifer-prince-head-of-commercial-partnerships-1236971563/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">BBC deepwatch launches first original YouTube commissions</div>
+<div class="card-title">Disney Hires L.A. Rams Exec Jen Prince as Its First Head of Commercial Partnerships</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/09/bbc-deepwatch-launches-f…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/2026/biz/news/disney-jennifer-prince-head-o…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -221,16 +213,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Microdramas de Europa del Este pronostican aumento de ingresos del 220%</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/09/eastern-european-microdrama-revenues-forecast-to-surge-220/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">'The Summer We Met' adaptada para Hallmark+ por el equipo de 'The Way Home'</div>
+<a class="card" href="https://variety.com/2026/tv/news/the-way-home-team-adapt-the-summer-we-met-hallmark-plus-1236970919/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Eastern European microdrama revenues forecast to surge 220%</div>
+<div class="card-title">'The Way Home' Team Set to Adapt 'The Summer We Met' Novel for Hallmark+ (EXCLUSIVE)</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/09/eastern-european-microdr…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/2026/tv/news/the-way-home-team-adapt-the-su…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -244,16 +236,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#e74c3c">MEDIOS Y TELEVISIÓN</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Harris Faulkner lanza show de YouTube independiente enfocado en fe</div>
-<a class="card" href="https://variety.com/2026/tv/news/harris-faulkner-fox-news-indie-youtube-show-faith-1236970684/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Warner Bros. TV y CBS Studios revelan nuevas estructuras organizacionales</div>
+<a class="card" href="https://variety.com/2026/tv/news/warner-bros-tv-cbs-studios-new-exec-structure-shared-hubs-1236971747/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Harris Faulkner, Fox News Mainstay, Will Launch Indie YouTube Show Focused on Faith</div>
+<div class="card-title">Warner Bros. TV, CBS Studios Reveal New Organizational Structures and Shared Hubs in Several Departments</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">variety.com/2026/tv/news/harris-faulkner-fox-news-indie…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/2026/tv/news/warner-bros-tv-cbs-studios-new…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -262,16 +254,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Javier Pons será presidente de Telemundo; Luis Fernández prepara salida</div>
-<a class="card" href="https://variety.com/2026/tv/news/javier-pons-telemundo-presdient-luis-fernandez-readies-exit-1236970542/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Daniel Radcliffe aconseја a nuevo actor de Harry Potter en HBO</div>
+<a class="card" href="https://variety.com/2026/tv/news/daniel-radcliffe-hbo-harry-potter-dominic-mclaughlin-letter-1236971773/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Javier Pons Will Become President of Telemundo as Chairman Luis Fernández Readies Exit</div>
+<div class="card-title">Daniel Radcliffe Told HBO's 'Harry Potter' Actor Dominic McLaughlin to 'Be Nice to the Crew'</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">variety.com/2026/tv/news/javier-pons-telemundo-presdien…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">variety.com/2026/tv/news/daniel-radcliffe-hbo-harry-pot…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -280,70 +272,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Scott Clifton regresa a "General Hospital" tras 17 años en "The Bold and the Beautiful"</div>
-<a class="card" href="https://variety.com/2026/tv/news/general-hospital-scott-clifton-returns-leaving-bold-and-beautiful-1236970289/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Adam McKay: todos los estudios rechazaron su serie sobre Jeffrey Epstein</div>
+<a class="card" href="https://deadline.com/2026/12/adam-mckay-everyone-passed-laura-dern-jeffrey-epstein-series-1237247251/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'General Hospital': Scott Clifton to Return as Dillon Quartermaine After 17 Years on 'The Bold and the Beautiful'</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">variety.com/2026/tv/news/general-hospital-scott-clifton…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">"Marshals" lidera audiencia de otoño; CBS domina con 11 en top 20 de 35 días</div>
-<a class="card" href="https://variety.com/2026/tv/news/fall-tv-ratings-marshals-cbs-abbott-elementary-streaming-1236969660/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'Marshals' Is Fall's No. 1 Show as CBS Leads 35-Day Viewership; ABC's 'Abbott Elementary' Is Tops With Adults 18-49</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">variety.com/2026/tv/news/fall-tv-ratings-marshals-cbs-a…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Gen Z menos cómoda con escritores de Hollywood usando IA, según estudio</div>
-<a class="card" href="https://variety.com/2026/film/news/gen-z-least-comfortable-ai-scripts-hollywood-1236969359/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Gen Z Is Least Comfortable With Hollywood Writers Using AI, Study Shows</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">variety.com/2026/film/news/gen-z-least-comfortable-ai-s…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Lena Dunham será juez del Booker Prize 2027</div>
-<a class="card" href="https://deadline.com/2026/12/lena-dunham-a-2027-booker-prize-judge-1237245830/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Lena Dunham To Be A 2027 Booker Prize Judge</div>
+<div class="card-title">Adam McKay Says Everyone Has "Passed" On His & Laura Dern's Jeffrey Epstein Series</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">deadline.com/2026/12/lena-dunham-a-2027-booker-prize-ju…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">deadline.com/2026/12/adam-mckay-everyone-passed-laura-d…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -352,16 +290,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">"Heated Rivalry" oficialmente termina grabación de temporadas 2 y 3</div>
-<a class="card" href="https://deadline.com/2026/12/heated-rivalry-officially-wraps-beach-behind-scenes-video-1237246085/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Paul Grellong firma acuerdo con Sony Pictures TV; Ghost Army en desarrollo para Netflix</div>
+<a class="card" href="https://deadline.com/2026/12/vought-rising-paul-grellong-sony-tv-deal-ghost-army-1237245031/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Heated Rivalry' Officially Wraps With Beachside Behind-The-Scenes Video: "That's A Wrap!"</div>
+<div class="card-title">'Vought Rising' Showrunner Paul Grellong Inks New Sony Pictures TV Overall Deal</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">deadline.com/2026/12/heated-rivalry-officially-wraps-be…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">deadline.com/2026/12/vought-rising-paul-grellong-sony-t…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -370,16 +308,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Fisher Stevens convenció a Justin Timberlake para hacer documental tras "Palmer"</div>
-<a class="card" href="https://deadline.com/2026/12/fisher-stevens-convinced-justin-timberlake-doc-after-palmer-1237246050/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Feraz Ozel lanza especial de stand-up 'Open. Now.' en Prime Video</div>
+<a class="card" href="https://deadline.com/2026/12/feraz-ozel-comedy-special-where-to-watch-1237246915/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Fisher Stevens Convinced Justin Timberlake To Make Doc After Directing Him In 'Palmer': "You Need To Tell Your Story"</div>
+<div class="card-title">Comedian Feraz Ozel Sets Comedy Dynamics Release For Debut Special 'Open. Now.'</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">deadline.com/2026/12/fisher-stevens-convinced-justin-ti…</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">deadline.com/2026/12/feraz-ozel-comedy-special-where-to…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -388,16 +326,165 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Mariana di Girolamo habla de su primer rol en inglés en "Wild Horse Nine" con John Malkovich</div>
-<a class="card" href="https://deadline.com/2026/12/mariana-di-girolamo-john-malkovich-wild-horse-nine-1237234384/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Lena Dunham abandona como guionista de '10 Things I Hate About You' en Broadway</div>
+<a class="card" href="https://deadline.com/2026/12/lena-dunham-broadways-10-things-i-hate-about-you-1237246865/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Wild Horse Nine's Mariana Di Girolamo Talks Landing Her First English-Language Role Opposite John Malkovich: "Working With Him Was A Gift"</div>
+<div class="card-title">Lena Dunham Exits Broadway's '10 Things I Hate About You' Musical As Book Writer</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">deadline.com/2026/12/lena-dunham-broadways-10-things-i-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-label" style="color:#f39c12">PUBLICIDAD</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">Los compradores pueden ahora comprar directamente dentro de los anuncios de YouTube</div>
+<a class="card" href="https://www.adweek.com/commerce/shoppers-can-now-buy-directly-within-youtube-ads/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">Shoppers Can Now Buy Directly Within YouTube Ads</div>
+<div class="card-meta">
+<span class="card-source">Adweek</span>
+<span class="card-sep">·</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">adweek.com/commerce/shoppers-can-now-buy-directly-withi…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">Meta: Nicola Mendelsohn habla de precios de anuncios y comercio agentico</div>
+<a class="card" href="https://www.adweek.com/media/metas-nicola-mendelsohn-on-ads-pricing-muse-growth-and-agentic-commerce/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">Meta's Nicola Mendelsohn on Ad Pricing, Muse Growth, and Agentic Commerce</div>
+<div class="card-meta">
+<span class="card-source">Adweek</span>
+<span class="card-sep">·</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">adweek.com/media/metas-nicola-mendelsohn-on-ads-pricing…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">Más empresas de medios = creadores con mayor poder de negociación</div>
+<a class="card" href="https://www.adweek.com/media/everyone-creator-company-now/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">More Media Companies Piling In Gives Creators the Upper Hand</div>
+<div class="card-meta">
+<span class="card-source">Adweek</span>
+<span class="card-sep">·</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">adweek.com/media/everyone-creator-company-now/</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">7 proyectos de branded entertainment destacados de 2026</div>
+<a class="card" href="https://www.adweek.com/creativity/7-branded-entertainment-projects-worth-watching-from-2026/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">7 Branded Entertainment Projects Worth Watching From 2026</div>
+<div class="card-meta">
+<span class="card-source">Adweek</span>
+<span class="card-sep">·</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">adweek.com/creativity/7-branded-entertainment-projects-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">IA Agentico es la nueva agencia publicitaria: oportunidades y riesgos</div>
+<a class="card" href="https://digiday.com/sponsored/how-agentic-ai-is-changing-the-future-of-ad-agencies/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">Agentic AI is the new ad agency, bringing opportunities and risks</div>
+<div class="card-meta">
+<span class="card-source">Digiday</span>
+<span class="card-sep">·</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">digiday.com/sponsored/how-agentic-ai-is-changing-the-fu…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">Editores generaron más ingresos de afiliados con menos tráfico en Black Friday</div>
+<a class="card" href="https://digiday.com/media/media-briefing-publishers-made-more-affiliate-revenue-from-less-black-friday-traffic/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">Media Briefing: Publishers made more affiliate revenue from less Black Friday traffic</div>
+<div class="card-meta">
+<span class="card-source">Digiday</span>
+<span class="card-sep">·</span>
+<span class="card-date">10 dic</span>
+<span class="card-url">digiday.com/media/media-briefing-publishers-made-more-a…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">Qué buscar las agencias al comprar AVOD streaming</div>
+<a class="card" href="https://digiday.com/sponsored/what-agencies-should-look-for-when-buying-avod-streaming/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">What agencies should look for when buying AVOD streaming</div>
+<div class="card-meta">
+<span class="card-source">Digiday</span>
+<span class="card-sep">·</span>
 <span class="card-date">9 dic</span>
-<span class="card-url">deadline.com/2026/12/mariana-di-girolamo-john-malkovich…</span>
+<span class="card-url">digiday.com/sponsored/what-agencies-should-look-for-whe…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">Los anuncios CTV no deben evaluarse como Google y Meta</div>
+<a class="card" href="https://digiday.com/future-of-tv/future-of-tv-briefing-ctv-ads-need-to-stop-being-graded-like-google-meta/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">Future of TV Briefing: CTV ads need to stop being graded like Google & Meta</div>
+<div class="card-meta">
+<span class="card-source">Digiday</span>
+<span class="card-sep">·</span>
+<span class="card-date">9 dic</span>
+<span class="card-url">digiday.com/future-of-tv/future-of-tv-briefing-ctv-ads-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -411,70 +498,14 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#9b59b6">IA</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">The New York Times demanda a Elon Musk por SpaceXSI copyright sobre Grok</div>
-<a class="card" href="https://pressgazette.co.uk/platforms/news-publisher-ai-deals-lawsuits-openai-google/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#9b59b6">OpenAI contrata a Georgie Jeffreys de Uber como CMO</div>
+<a class="card" href="https://www.adweek.com/brand-marketing/openai-hires-uber-georgie-jeffreys-cmo/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#9b59b6"></div>
 <div class="card-body">
-<div class="card-title">Who's suing AI and who's signing latest: NYT sues Elon Musk's SpaceXSI for copyright infringement</div>
+<div class="card-title">OpenAI Hires Uber Vet Georgie Jeffreys as CMO</div>
 <div class="card-meta">
-<span class="card-source">Press Gazette (UK)</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">pressgazette.co.uk/platforms/news-publisher-ai-deals-la…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">OpenAI paga a anunciantes para ayudar a ChatGPT Ads a alcanzar números del primer año</div>
-<a class="card" href="https://digiday.com/media-buying/openai-is-paying-advertisers-to-help-chatgpt-ads-hit-its-first-year-numbers/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
-<div class="card-body">
-<div class="card-title">OpenAI is paying advertisers to help ChatGPT Ads hit its first year numbers</div>
-<div class="card-meta">
-<span class="card-source">Digiday</span>
-<span class="card-sep">·</span>
-<span class="card-date">9 dic</span>
-<span class="card-url">digiday.com/media-buying/openai-is-paying-advertisers-t…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">Dos medios noticias pueden renovar demanda de copyright contra OpenAI sobre scraping</div>
-<a class="card" href="https://pressgazette.co.uk/media_law/two-news-outlets-lose-copyright-claim-against-openai-over-scraping-of-content/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
-<div class="card-body">
-<div class="card-title">Two news outlets can renew copyright claim against OpenAI over scraping of content</div>
-<div class="card-meta">
-<span class="card-source">Press Gazette (UK)</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url">pressgazette.co.uk/media_law/two-news-outlets-lose-copy…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">AI en periodismo: tracker de escándalos y errores</div>
-<a class="card" href="https://pressgazette.co.uk/publishers/digital-journalism/ai-journalism-mistakes/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
-<div class="card-body">
-<div class="card-title">AI in journalism: Live tracker of scandals and mistakes</div>
-<div class="card-meta">
-<span class="card-source">Press Gazette (UK)</span>
-<span class="card-sep">·</span>
-<span class="card-date">8 dic</span>
-<span class="card-url
+<span class="card-source">Adweek</span>
+<span class="card-sep">·</span
 <script>
 /* ── Añadir card-check a todas las cards que no lo tengan ── */
 document.querySelectorAll('.card').forEach(function(card) {
