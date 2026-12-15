@@ -13,14 +13,14 @@ a{color:inherit;text-decoration:none}
 .section-label{font-size:12px;font-weight:700;letter-spacing:.09em;color:#8e8e93;text-transform:uppercase;padding:0 16px 8px}
 .group{background:#fff;border-radius:12px;overflow:hidden;margin:0 12px 10px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
 .group-title{font-size:14px;font-weight:600;color:#1c1c1e;padding:13px 15px 11px;border-bottom:1px solid #f2f2f7;line-height:1.4;background:#fafafa;border-left-width:3px;border-left-style:solid}
-.card{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border-bottom:1px solid #f2f2f7;cursor:pointer;transition:background .1s}
+.card{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border-bottom:1px solid #f2f2f7;cursor:pointer;transition:background .1s;text-decoration:none}
 .card:last-child{border-bottom:none}
 .card:hover{background:#f9f9f9}
 .card.selected{background:#e8f4f8}
 .card-accent{width:3px;min-height:44px;border-radius:2px;flex-shrink:0;margin-top:2px}
 .card-body{flex:1;min-width:0}
 .card-title{font-size:15px;font-weight:500;line-height:1.45;color:#1c1c1e;margin-bottom:6px}
-.card-meta{display:flex;align-items:center;gap:5px;overflow:hidden}
+.card-meta{display:flex;align-items:center;gap:5px;overflow:hidden;flex-wrap:wrap}
 .card-source{font-size:12px;font-weight:600;color:#8e8e93;flex-shrink:0}
 .card-sep{font-size:10px;color:#c7c7cc;flex-shrink:0}
 .card-url{font-size:12px;color:#c7c7cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -50,9 +50,6 @@ body.select-mode .card:hover{background:#f0f6ff}
 .btn-save:disabled{opacity:.5;cursor:default}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:100;white-space:nowrap}
 .toast.show{opacity:1}
-.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px}
-.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
-.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
 </style>
 <style>
 /* ── Header layout ── */
@@ -88,7 +85,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="site-header">
   <div>
     <h1>Digest Streaming &amp; VOD</h1>
-    <p>12/12/2026 &nbsp;·&nbsp; Atresmedia</p>
+    <p>15/12/2026 &nbsp;·&nbsp; Atresmedia</p>
   </div>
   <div style="display:flex;gap:8px;flex-shrink:0">
     <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
@@ -102,12 +99,6 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 <div class="toast" id="toast"></div>
 
-<div class="save-bar" id="save-bar">
-  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
-  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
-</div>
-<div class="toast" id="toast"></div>
-
 <div class="container">
 
 <div class="section">
@@ -115,87 +106,15 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 
 <div class="group">
 <div class="group-title" style="border-left-color:#2980b9">Netflix gana derechos de Copa Mundial FIFA 2030 y 2034 por casi $4 mil millones</div>
-<a class="card" href="https://variety.com/2026/tv/news/netflix-fifa-world-cup-streaming-rights-2030-2034-1236972516/" target="_blank" rel="noopener">
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/14/netflix-reportedly-secures-us-world-cup-rights-in-4bn-deal/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Netflix Lands FIFA Men's World Cup Streaming Rights for 2030 and 2034 for Almost $4 Billion</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">variety.com/2026/tv/news/netflix-fifa-world-cup-streami…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">'Heated Rivalry' finaliza rodaje de temporadas 2 y 3 en Crave</div>
-<a class="card" href="https://variety.com/2026/shopping/news/heated-rivalry-mexico-hotel-w-punta-de-mita-puerto-vallarta-1236972006/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Did the 'Heated Rivalry' Cast Shack Up at This Mexican Resort?</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">variety.com/2026/shopping/news/heated-rivalry-mexico-ho…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix cancela planes para Temporada 2 de 'The Perfect Couple'</div>
-<a class="card" href="https://variety.com/2026/tv/news/perfect-couple-season-2-scrapped-netflix-1236972750/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'Perfect Couple' Season 2 Not Moving Forward at Netflix</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">variety.com/2026/tv/news/perfect-couple-season-2-scrapp…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">MGM+ serie 'From' finaliza producción de Temporada 5, la última</div>
-<a class="card" href="https://variety.com/2026/tv/news/from-final-season-5-production-wrap-1236972577/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'From' Wraps Production on Fifth and Final Season</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">variety.com/2026/tv/news/from-final-season-5-production…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">StarzPlay expande en Europa Central y Oriental como proveedor de tecnología TV</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/11/starzplay-expands-into-central-and-eastern-europe-as-tv-technology-provider/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">StarzPlay expands into Central and Eastern Europe as TV technology provider</div>
+<div class="card-title">Netflix reportedly secures US World Cup rights in $4bn deal</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/11/starzplay-expands-into-c…</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/14/netflix-reportedly-secur…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -204,16 +123,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Zee5 se lanza en Sky como primer acuerdo de plataforma de pago europeo</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/10/zee5-launches-on-sky-in-first-european-pay-tv-platform-deal/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">'Crystal Lake' renovada para Temporada 2 en Peacock con 1.3 mil millones de minutos vistos</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/14/crystal-lake-renewed-for-second-season-at-peacock/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Zee5 launches on Sky in first European pay-TV platform deal</div>
+<div class="card-title">'Crystal Lake' Renewed for Second Season at Peacock</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">10 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/10/zee5-launches-on-sky-in-…</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/14/crystal-lake-renewed-s…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -222,16 +141,88 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Gasto en TV de pago en EE.UU. cae 17% mientras YouTube TV supera 10,4 millones de suscriptores</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/10/us-pay-tv-spending-falls-17-while-youtube-tv-tops-10-4m-subscribers/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">DAZN expande red de publicidad deportiva con SPOX, GOAL y wedotv</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/14/dazn-adds-spox-goal-and-wedotv-sports-to-sports-advertising-network/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">US pay-TV spending falls 17% while YouTube TV tops 10.4m subscribers</div>
+<div class="card-title">DAZN adds SPOX, GOAL and wedotv sports to sports advertising network</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">10 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/10/us-pay-tv-spending-falls…</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/14/dazn-adds-spox-goal-and-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">Móviles lideran visualización en streaming en Finlandia</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/14/mobile-phones-lead-streaming-viewing-in-finland/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">Mobile phones lead streaming viewing in Finland</div>
+<div class="card-meta">
+<span class="card-source">Broadband TV News</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/14/mobile-phones-lead-strea…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">SRG abre plataforma Play+ para pruebas públicas antes de lanzamiento primavera 2027</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/14/srg-opens-new-play-streaming-platform-for-public-testing/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">SRG opens new Play+ streaming platform for public testing</div>
+<div class="card-meta">
+<span class="card-source">Broadband TV News</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/14/srg-opens-new-play-strea…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">Streamers globales reducen estrenos de drama nórdico en 25%</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/14/global-streamers-cut-nordic-drama-releases-by-25/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">Global streamers cut Nordic drama releases by 25%</div>
+<div class="card-meta">
+<span class="card-source">Broadband TV News</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/14/global-streamers-cut-nor…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">Canal+ ataca plan francés de duplicar IVA en suscripciones de TV de pago</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/14/canal-attacks-french-government-over-proposed-doubling-of-tv-vat/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">Canal+ attacks French government over proposed doubling of TV VAT</div>
+<div class="card-meta">
+<span class="card-source">Broadband TV News</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/14/canal-attacks-french-gov…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -245,16 +236,88 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#e74c3c">MEDIOS Y TELEVISIÓN</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">J.K. Rowling no asistirá al estreno mundial de serie 'Harry Potter' en Londres</div>
-<a class="card" href="https://variety.com/2026/tv/global/jk-rowling-harry-potter-premiere-london-1236972496/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Lakers enfrentan crisis de TV con cierre de Spectrum SportsNet</div>
+<a class="card" href="https://deadline.com/2026/12/los-angeles-lakers-tv-crisis-charter-spectrum-sportsnet-local-sports-rights-1237250173/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">J.K. Rowling Will Not Attend 'Harry Potter' Series World Premiere in London</div>
+<div class="card-title">L.A. Lakers Face TV Crisis As Charter's Spectrum SportsNet Halts $200M Annual Rights Payments</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">15 dic</span>
+<span class="card-url">deadline.com/2026/12/los-angeles-lakers-tv-crisis-chart…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Star Trek apunta a prestige TV con nueva serie HBO bajo programación Paramount+</div>
+<a class="card" href="https://deadline.com/2026/12/star-trek-series-hbo-development-1237248859/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Star Trek's Next Frontier: New Series For HBO – The Dish</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">deadline.com/2026/12/star-trek-series-hbo-development-1…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Alex Kurtzman abandona CBS Studios tras 15 años y 8 series de Star Trek</div>
+<a class="card" href="https://deadline.com/2026/12/alex-kurtzman-leaving-cbs-studios-star-trek-whats-next-1237248890/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Alex Kurtzman Leaving CBS Studios After 15 Years & 8 'Star Trek' Series As He Eyes Next Chapter</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">deadline.com/2026/12/alex-kurtzman-leaving-cbs-studios-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">AMC revela 3 nuevas series de 'The Walking Dead' y show con Eric McCormack</div>
+<a class="card" href="https://deadline.com/2026/12/amc-dan-mcdermott-the-walking-dead-new-shows-interview-1237241789/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">AMC's Dan McDermott Reveals 3 New 'The Walking Dead' Series & Eric McCormack Acorn TV Show, Talks Netflix Deal & Being "Studio-Driven" Company</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">deadline.com/2026/12/amc-dan-mcdermott-the-walking-dead…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Andy Cohen y Anderson Cooper vuelven a CNN para especial Fin de Año 10°</div>
+<a class="card" href="https://variety.com/2026/tv/news/andy-cohen-anderson-cooper-new-years-eve-cnn-special-1236974103/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year's Eve Special Together</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">variety.com/2026/tv/global/jk-rowling-harry-potter-prem…</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">variety.com/2026/tv/news/andy-cohen-anderson-cooper-new…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -263,16 +326,34 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Melanie Lynskey "peleó" con equipo de 'Yellowjackets' por canción de karaoke de Kelly Clarkson</div>
-<a class="card" href="https://deadline.com/2026/12/melanie-lynskey-fought-yellowjackets-kelly-clarkson-karaoke-1237248829/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Christopher Abbott no regresa para reboot de 'Girls' en HBO</div>
+<a class="card" href="https://variety.com/2026/tv/news/christopher-abbott-girls-reboot-lena-dunham-1236974750/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Melanie Lynskey "Fought" 'Yellowjackets' Team On Kelly Clarkson Karaoke Song: "And I Lost"</div>
+<div class="card-title">Christopher Abbott Says 'I Haven't' Been Asked to Return for 'Girls' Reboot, but Lena Dunham and I Text 'About Other S— All the Time'</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">15 dic</span>
+<span class="card-url">variety.com/2026/tv/news/christopher-abbott-girls-reboo…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Meg Cabot's 'Kissing Cowboys' en desarrollo en Hulu con Erin & Sara Foster</div>
+<a class="card" href="https://deadline.com/2026/12/kissing-cowboys-ya-series-adaptation-hulu-erin-sara-foster-1237249673/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Meg Cabot's 'Kissing Cowboys' Series Adaptation In Works At Hulu With Erin & Sara Foster Producing</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">12 dic</span>
-<span class="card-url">deadline.com/2026/12/melanie-lynskey-fought-yellowjacke…</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">deadline.com/2026/12/kissing-cowboys-ya-series-adaptati…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -281,106 +362,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Charlie Cox dice que potencial reemplazo en Daredevil "no me preocupa"</div>
-<a class="card" href="https://deadline.com/2026/12/charlie-cox-potential-daredevil-recasting-doesnt-worry-me-1237248739/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Ms. Pat estrena segundo especial de stand-up en Netflix 'Matriarch' en enero</div>
+<a class="card" href="https://deadline.com/2026/12/ms-pat-new-netflix-special-matriarch-premiering-january-1237248790/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Charlie Cox Says Potential Daredevil Recasting "Doesn't Worry Me"</div>
+<div class="card-title">Ms. Pat Sets Second Netflix Stand-Up Special 'Matriarch'</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">deadline.com/2026/12/charlie-cox-potential-daredevil-re…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">'The Price Is Right' promete en directo: Plinko hace aparición</div>
-<a class="card" href="https://deadline.com/2026/12/the-price-is-right-live-show-what-to-expect-1237248558/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'The Price Is Right' EP John Quinn Teases Sunday's Live Show, Promises Plinko Will Make An Appearance</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">deadline.com/2026/12/the-price-is-right-live-show-what-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">David Harbour renueva con Kristen Bell en 'Violent Night 2' tras ser "niños de Broadway juntos"</div>
-<a class="card" href="https://deadline.com/2026/12/david-harbour-kristen-bell-violent-night-2-broadway-kids-1237248756/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">David Harbour On Reuniting With Kristen Bell In 'Violent Night 2' After They Were "Broadway Kids Together"</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">deadline.com/2026/12/david-harbour-kristen-bell-violent…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">BBC reclama siete de las diez series más vistas del Reino Unido en 2026</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/11/bbc-claims-seven-of-uks-ten-most-watched-series-in-2026/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">BBC claims seven of UK's ten most-watched series in 2026</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/11/bbc-claims-seven-of-uks-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Disney busca renovar contrato de Jimmy Kimmel pero quiere reducir costos</div>
-<a class="card" href="https://tvnewscheck.com/programming/article/disney-seeks-to-renew-jimmy-kimmel-deal-but-wants-to-slash-costs/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Disney Seeks To Renew Jimmy Kimmel Deal, but Wants To Slash Costs</div>
-<div class="card-meta">
-<span class="card-source">TVNewsCheck</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">tvnewscheck.com/programming/article/disney-seeks-to-ren…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Percy Jackson: Temporada 3 finaliza con cliffhanger oscuro en Disney+</div>
-<a class="card" href="https://deadline.com/2026/12/percy-jackson-the-olympians-season-3-ending-explained-recap-1237247111/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'Percy Jackson & The Olympians' Season 3 Ending Explained: All Signs Point To A Certain Mythological Maze</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">deadline.com/2026/12/percy-jackson-the-olympians-season…</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">deadline.com/2026/12/ms-pat-new-netflix-special-matriar…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -394,25 +385,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#f39c12">PUBLICIDAD</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">¿Realmente están retomando agencias control del programático solo para cederlo a IA?</div>
-<a class="card" href="https://digiday.com/media-buying/are-agencies-retaking-control-of-programmatic-just-to-hand-it-to-ai-agents/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
-<div class="card-body">
-<div class="card-title">Are agencies retaking control of programmatic just to hand it to AI agents?</div>
-<div class="card-meta">
-<span class="card-source">Digiday</span>
-<span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">digiday.com/media-buying/are-agencies-retaking-control-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Meta está invirtiendo mucho en marketing de Muse pero crecimiento se estancó</div>
+<div class="group-title" style="border-left-color:#f39c12">Meta invierte fuerte en Muse pero crecimiento se estanca</div>
 <a class="card" href="https://www.adweek.com/media/meta-is-spending-big-to-market-muse-growth-has-stalled-anyway/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
@@ -420,7 +393,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="card-meta">
 <span class="card-source">Adweek</span>
 <span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
+<span class="card-date">14 dic</span>
 <span class="card-url">adweek.com/media/meta-is-spending-big-to-market-muse-gr…</span>
 <span class="card-ext">↗</span>
 </div>
@@ -430,7 +403,25 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Netflix gana derechos de Copa Mundial FIFA, generando rechazo de Fox</div>
+<div class="group-title" style="border-left-color:#f39c12">Muse de Meta generó 9X más conversiones que ChatGPT para marca de té</div>
+<a class="card" href="https://www.adweek.com/media/metas-muse-drove-9x-more-conversions-than-chatgpt-for-this-tea-brand/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">Meta's Muse Drove 9X More Conversions Than ChatGPT for This Tea Brand</div>
+<div class="card-meta">
+<span class="card-source">Adweek</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">adweek.com/media/metas-muse-drove-9x-more-conversions-t…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">Netflix vence a Fox en derechos de Copa Mundial para publicidad deportiva</div>
 <a class="card" href="https://www.adweek.com/convergent-tv/netflix-wins-world-cup-rights-from-fifa-drawing-fox-rebuke/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
@@ -438,7 +429,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="card-meta">
 <span class="card-source">Adweek</span>
 <span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
+<span class="card-date">14 dic</span>
 <span class="card-url">adweek.com/convergent-tv/netflix-wins-world-cup-rights-…</span>
 <span class="card-ext">↗</span>
 </div>
@@ -448,16 +439,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Por qué Ulta Beauty lidera con estrategia de IA humana</div>
-<a class="card" href="https://www.adweek.com/brand-marketing/why-ulta-beauty-is-leading-with-a-human-ai-strategy-ft-kelly-mahoney/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#f39c12">Agencias recuperan control del programático solo para cederlo a IA</div>
+<a class="card" href="https://digiday.com/media-buying/are-agencies-retaking-control-of-programmatic-just-to-hand-it-to-ai-agents/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
-<div class="card-title">Why Ulta Beauty Is Leading With a Human AI Strategy ft. Kelly Mahoney</div>
+<div class="card-title">Are agencies retaking control of programmatic just to hand it to AI agents?</div>
 <div class="card-meta">
-<span class="card-source">Adweek</span>
+<span class="card-source">Digiday</span>
 <span class="card-sep">·</span>
-<span class="card-date">11 dic</span>
-<span class="card-url">adweek.com/brand-marketing/why-ulta-beauty-is-leading-w…</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">digiday.com/media-buying/are-agencies-retaking-control-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -466,13 +457,48 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Jacob Moncrief de Mythical: "Estamos recibiendo los mismos RFPs que editores digitales mayores"</div>
-<a class="card" href="https://www.adweek.com/media/mythicals-jacob-moncrief-were-getting-the-same-rfps-as-major-digital-publishers/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#f39c12">Q4 en pausa suave presagia débil 2027 en compra de publicidad</div>
+<a class="card" href="https://digiday.com/media-buying/media-buying-briefing-q4-ad-activity-is-ending-on-a-soft-note-which-doesnt-bode-well-for-2027/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
-<div class="card-title">Mythical's Jacob Moncrief: 'We're Getting the Same RFPs as Major Digital Publishers'</div>
+<div class="card-title">Media Buying Briefing: Q4 ad activity is ending on a soft note, which doesn't bode well for 2027</div>
 <div class="card-meta">
-<span class="card-source">Adweek</span>
+<span class="card-source">Digiday</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">digiday.com/media-buying/media-buying-briefing-q4-ad-ac…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#f39c12">Agencias avanzan rápido en soluciones de visibilidad IA para marketing de creadores</div>
+<a class="card" href="https://digiday.com/marketing/agencies-race-to-stay-ahead-of-demand-for-ai-visibility-creator-marketing-fixes/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
+<div class="card-body">
+<div class="card-title">Agencies race to stay ahead of demand for AI visibility creator marketing fixes</div>
+<div class="card-meta">
+<span class="card-source">Digiday</span>
+<span class="card-sep">·</span>
+<span class="card-date">14 dic</span>
+<span class="card-url">digiday.com/marketing/agencies-race-to-stay-ahead-of-de…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-label" style="color:#9b59b6">IA</div>
+
+<div class="group">
+<div class="
 <script>
 /* ── Añadir card-check a todas las cards que no lo tengan ── */
 document.querySelectorAll('.card').forEach(function(card) {
