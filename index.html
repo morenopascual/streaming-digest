@@ -50,6 +50,9 @@ body.select-mode .card:hover{background:#f0f6ff}
 .btn-save:disabled{opacity:.5;cursor:default}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:100;white-space:nowrap}
 .toast.show{opacity:1}
+.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px}
+.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
+.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
 </style>
 <style>
 /* ── Header layout ── */
@@ -85,7 +88,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="site-header">
   <div>
     <h1>Digest Streaming &amp; VOD</h1>
-    <p>15/12/2026 &nbsp;·&nbsp; Atresmedia</p>
+    <p>16/12/2026 &nbsp;·&nbsp; Atresmedia</p>
   </div>
   <div style="display:flex;gap:8px;flex-shrink:0">
     <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
@@ -93,6 +96,12 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
     <button class="btn-update" id="update-btn" onclick="triggerUpdate()">↻ Actualizar</button>
   </div>
 </div>
+<div class="save-bar" id="save-bar">
+  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
+  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
+</div>
+<div class="toast" id="toast"></div>
+
 <div class="save-bar" id="save-bar">
   <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
   <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
@@ -123,7 +132,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">'Crystal Lake' renovada para Temporada 2 en Peacock con 1.3 mil millones de minutos vistos</div>
+<div class="group-title" style="border-left-color:#2980b9">'Crystal Lake' renovada para Temporada 2 en Peacock</div>
 <a class="card" href="https://www.broadbandtvnews.com/2026/12/14/crystal-lake-renewed-for-second-season-at-peacock/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
@@ -141,7 +150,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">DAZN expande red de publicidad deportiva con SPOX, GOAL y wedotv</div>
+<div class="group-title" style="border-left-color:#2980b9">DAZN expande red de publicidad deportiva</div>
 <a class="card" href="https://www.broadbandtvnews.com/2026/12/14/dazn-adds-spox-goal-and-wedotv-sports-to-sports-advertising-network/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
@@ -177,7 +186,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">SRG abre plataforma Play+ para pruebas públicas antes de lanzamiento primavera 2027</div>
+<div class="group-title" style="border-left-color:#2980b9">SRG abre plataforma Play+ para pruebas públicas</div>
 <a class="card" href="https://www.broadbandtvnews.com/2026/12/14/srg-opens-new-play-streaming-platform-for-public-testing/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
@@ -213,7 +222,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Canal+ ataca plan francés de duplicar IVA en suscripciones de TV de pago</div>
+<div class="group-title" style="border-left-color:#2980b9">Canal+ ataca plan francés sobre IVA en suscripciones</div>
 <a class="card" href="https://www.broadbandtvnews.com/2026/12/14/canal-attacks-french-government-over-proposed-doubling-of-tv-vat/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
@@ -254,11 +263,11 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Star Trek apunta a prestige TV con nueva serie HBO bajo programación Paramount+</div>
+<div class="group-title" style="border-left-color:#e74c3c">Star Trek apunta a prestige TV con nueva serie HBO</div>
 <a class="card" href="https://deadline.com/2026/12/star-trek-series-hbo-development-1237248859/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Star Trek's Next Frontier: New Series For HBO – The Dish</div>
+<div class="card-title">'Star Trek's Next Frontier: New Series For HBO</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
@@ -272,11 +281,11 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Alex Kurtzman abandona CBS Studios tras 15 años y 8 series de Star Trek</div>
+<div class="group-title" style="border-left-color:#e74c3c">Alex Kurtzman abandona CBS Studios tras 15 años</div>
 <a class="card" href="https://deadline.com/2026/12/alex-kurtzman-leaving-cbs-studios-star-trek-whats-next-1237248890/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Alex Kurtzman Leaving CBS Studios After 15 Years & 8 'Star Trek' Series As He Eyes Next Chapter</div>
+<div class="card-title">Alex Kurtzman Leaving CBS Studios After 15 Years & 8 'Star Trek' Series</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
@@ -290,11 +299,11 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">AMC revela 3 nuevas series de 'The Walking Dead' y show con Eric McCormack</div>
+<div class="group-title" style="border-left-color:#e74c3c">AMC revela 3 nuevas series de 'The Walking Dead'</div>
 <a class="card" href="https://deadline.com/2026/12/amc-dan-mcdermott-the-walking-dead-new-shows-interview-1237241789/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">AMC's Dan McDermott Reveals 3 New 'The Walking Dead' Series & Eric McCormack Acorn TV Show, Talks Netflix Deal & Being "Studio-Driven" Company</div>
+<div class="card-title">AMC's Dan McDermott Reveals 3 New 'The Walking Dead' Series & Eric McCormack Acorn TV Show</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
@@ -308,11 +317,11 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Andy Cohen y Anderson Cooper vuelven a CNN para especial Fin de Año 10°</div>
+<div class="group-title" style="border-left-color:#e74c3c">Andy Cohen y Anderson Cooper vuelven a CNN para especial Fin de Año</div>
 <a class="card" href="https://variety.com/2026/tv/news/andy-cohen-anderson-cooper-new-years-eve-cnn-special-1236974103/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year's Eve Special Together</div>
+<div class="card-title">Andy Cohen and Anderson Cooper Officially Returning to CNN for 10th New Year's Eve Special</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
@@ -330,7 +339,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <a class="card" href="https://variety.com/2026/tv/news/christopher-abbott-girls-reboot-lena-dunham-1236974750/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Christopher Abbott Says 'I Haven't' Been Asked to Return for 'Girls' Reboot, but Lena Dunham and I Text 'About Other S— All the Time'</div>
+<div class="card-title">Christopher Abbott Says 'I Haven't' Been Asked to Return for 'Girls' Reboot</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
@@ -344,11 +353,11 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Meg Cabot's 'Kissing Cowboys' en desarrollo en Hulu con Erin & Sara Foster</div>
+<div class="group-title" style="border-left-color:#e74c3c">Meg Cabot's 'Kissing Cowboys' en desarrollo en Hulu</div>
 <a class="card" href="https://deadline.com/2026/12/kissing-cowboys-ya-series-adaptation-hulu-erin-sara-foster-1237249673/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Meg Cabot's 'Kissing Cowboys' Series Adaptation In Works At Hulu With Erin & Sara Foster Producing</div>
+<div class="card-title">Meg Cabot's 'Kissing Cowboys' Series Adaptation In Works At Hulu</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
@@ -362,7 +371,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Ms. Pat estrena segundo especial de stand-up en Netflix 'Matriarch' en enero</div>
+<div class="group-title" style="border-left-color:#e74c3c">Ms. Pat estrena especial de stand-up en Netflix 'Matriarch'</div>
 <a class="card" href="https://deadline.com/2026/12/ms-pat-new-netflix-special-matriarch-premiering-january-1237248790/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
@@ -379,22 +388,17 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </a>
 </div>
 
-</div>
-
-<div class="section">
-<div class="section-label" style="color:#f39c12">PUBLICIDAD</div>
-
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Meta invierte fuerte en Muse pero crecimiento se estanca</div>
-<a class="card" href="https://www.adweek.com/media/meta-is-spending-big-to-market-muse-growth-has-stalled-anyway/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
+<div class="group-title" style="border-left-color:#e74c3c">Netflix pierde en COPAs de creación audiovisual a Peacock y producción premium de HBO</div>
+<a class="card" href="https://variety.com/2026/tv/news/expeditionary-force-the-animated-series-1236975936/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Meta Is Spending Big to Market Muse. Growth Has Stalled Anyway</div>
+<div class="card-title">'Expeditionary Force: The Animated Series' in Production From Intelligent Animation</div>
 <div class="card-meta">
-<span class="card-source">Adweek</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">14 dic</span>
-<span class="card-url">adweek.com/media/meta-is-spending-big-to-market-muse-gr…</span>
+<span class="card-date">15 dic</span>
+<span class="card-url">variety.com/2026/tv/news/expeditionary-force-the-animat…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -403,16 +407,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Muse de Meta generó 9X más conversiones que ChatGPT para marca de té</div>
-<a class="card" href="https://www.adweek.com/media/metas-muse-drove-9x-more-conversions-than-chatgpt-for-this-tea-brand/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
+<div class="group-title" style="border-left-color:#e74c3c">Tim Baltz, Luke Wilson y Tom Segura en nueva comedia 'Layover'</div>
+<a class="card" href="https://variety.com/2026/tv/news/tim-baltz-comedy-series-layover-luke-wilson-tom-segura-1236976037/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Meta's Muse Drove 9X More Conversions Than ChatGPT for This Tea Brand</div>
+<div class="card-title">Tim Baltz Sets Comedy Series 'Layover' With Luke Wilson, Tom Segura</div>
 <div class="card-meta">
-<span class="card-source">Adweek</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">14 dic</span>
-<span class="card-url">adweek.com/media/metas-muse-drove-9x-more-conversions-t…</span>
+<span class="card-date">15 dic</span>
+<span class="card-url">variety.com/2026/tv/news/tim-baltz-comedy-series-layove…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -421,16 +425,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Netflix vence a Fox en derechos de Copa Mundial para publicidad deportiva</div>
-<a class="card" href="https://www.adweek.com/convergent-tv/netflix-wins-world-cup-rights-from-fifa-drawing-fox-rebuke/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
+<div class="group-title" style="border-left-color:#e74c3c">'Survivor 51' finale en su 'Open Era' con Jeff Probst analizando controversia</div>
+<a class="card" href="https://variety.com/2026/tv/news/survivor-51-jeff-probst-finale-open-era-coin-flip-controversy-1236974654/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Netflix Wins World Cup Rights from FIFA, Drawing Fox Rebuke</div>
+<div class="card-title">'Survivor 51': Jeff Probst on What the 'Open Era' Really Means and Lewis' Coin Flip Controversy</div>
 <div class="card-meta">
-<span class="card-source">Adweek</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">14 dic</span>
-<span class="card-url">adweek.com/convergent-tv/netflix-wins-world-cup-rights-…</span>
+<span class="card-date">15 dic</span>
+<span class="card-url">variety.com/2026/tv/news/survivor-51-jeff-probst-finale…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -439,16 +443,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Agencias recuperan control del programático solo para cederlo a IA</div>
-<a class="card" href="https://digiday.com/media-buying/are-agencies-retaking-control-of-programmatic-just-to-hand-it-to-ai-agents/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
+<div class="group-title" style="border-left-color:#e74c3c">Shawn Hatosy se une a Elisabeth Moss en 'The Break-In' para Peacock</div>
+<a class="card" href="https://variety.com/2026/tv/news/the-pitt-shawn-hatosy-elisabeth-moss-the-break-in-peacock-1236975603/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Are agencies retaking control of programmatic just to hand it to AI agents?</div>
+<div class="card-title">Shawn Hatosy Joins Elisabeth Moss in 'The Break-In' Limited Series at Peacock</div>
 <div class="card-meta">
-<span class="card-source">Digiday</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">14 dic</span>
-<span class="card-url">digiday.com/media-buying/are-agencies-retaking-control-…</span>
+<span class="card-date">15 dic</span>
+<span class="card-url">variety.com/2026/tv/news/the-pitt-shawn-hatosy-elisabet…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -457,16 +461,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Q4 en pausa suave presagia débil 2027 en compra de publicidad</div>
-<a class="card" href="https://digiday.com/media-buying/media-buying-briefing-q4-ad-activity-is-ending-on-a-soft-note-which-doesnt-bode-well-for-2027/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
+<div class="group-title" style="border-left-color:#e74c3c">Skydance investiga: audiencia de '60 Minutes' vinculan declive a confianza en gestión CBS</div>
+<a class="card" href="https://variety.com/2026/tv/news/60-minutes-ratings-declines-skydance-research-cbs-news-1236975716/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Media Buying Briefing: Q4 ad activity is ending on a soft note, which doesn't bode well for 2027</div>
+<div class="card-title">Skydance Finds '60 Minutes' Ratings Declines Tied in Part to Audience's View on CBS News Management</div>
 <div class="card-meta">
-<span class="card-source">Digiday</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">14 dic</span>
-<span class="card-url">digiday.com/media-buying/media-buying-briefing-q4-ad-ac…</span>
+<span class="card-date">15 dic</span>
+<span class="card-url">variety.com/2026/tv/news/60-minutes-ratings-declines-sk…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -475,30 +479,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Agencias avanzan rápido en soluciones de visibilidad IA para marketing de creadores</div>
-<a class="card" href="https://digiday.com/marketing/agencies-race-to-stay-ahead-of-demand-for-ai-visibility-creator-marketing-fixes/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
-<div class="card-body">
-<div class="card-title">Agencies race to stay ahead of demand for AI visibility creator marketing fixes</div>
-<div class="card-meta">
-<span class="card-source">Digiday</span>
-<span class="card-sep">·</span>
-<span class="card-date">14 dic</span>
-<span class="card-url">digiday.com/marketing/agencies-race-to-stay-ahead-of-de…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-</div>
-
-<div class="section">
-<div class="section-label" style="color:#9b59b6">IA</div>
-
-<div class="group">
-<div class="
+<div class="group-title" style="border-left-color:#e74c3c">Johnny Depp obtiene documental de
 <script>
 /* ── Añadir card-check a todas las cards que no lo tengan ── */
 document.querySelectorAll('.card').forEach(function(card) {
