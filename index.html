@@ -43,6 +43,9 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 .btn-select.active{background:#007aff;color:#fff}
 body.select-mode .card{user-select:none}
 body.select-mode .card:hover{background:#f0f6ff}
+.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px}
+.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
+.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
 .save-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e5ea;padding:12px 20px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:20;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
 .save-bar.visible{display:flex}
 .save-bar-text{font-size:14px;color:#3a3a3c;font-weight:500}
@@ -85,7 +88,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="site-header">
   <div>
     <h1>Digest Streaming &amp; VOD</h1>
-    <p>16/12/2026 &nbsp;·&nbsp; Atresmedia</p>
+    <p>17/12/2026 &nbsp;·&nbsp; Atresmedia</p>
   </div>
   <div style="display:flex;gap:8px;flex-shrink:0">
     <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
@@ -99,22 +102,46 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 <div class="toast" id="toast"></div>
 
+<div class="save-bar" id="save-bar">
+  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
+  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
+</div>
+<div class="toast" id="toast"></div>
+
 <div class="container">
 
 <div class="section">
 <div class="section-label" style="color:#2980b9">PLATAFORMAS Y SECTOR</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Avantris Entertainment supera a Critical Role en suscriptores de YouTube</div>
-<a class="card" href="https://variety.com/2026/gaming/news/legends-of-avantris-3-million-subscribers-new-projects-1236967155/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">'Maxton Hall' supera 60M visualizaciones, récord de Prime Video en series no inglesas</div>
+<a class="card" href="https://deadline.com/2026/12/maxton-hall-the-world-between-us-60m-viewers-prime-record-1237253009/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Avantris Entertainment Has Surpassed Critical Role in YouTube Subscribers — Here's What Comes Next for the D&amp;D-Inspired Company</div>
+<div class="card-title">'Maxton Hall' Tops 60M Viewers &amp; Is Prime Video's Most-Watched Non-English Original Series Ever</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">deadline.com/2026/12/maxton-hall-the-world-between-us-6…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">Sky Italia nombra a Fabrizio Salini (ex-RAI) como EVP de Deportes, Noticias y Entretenimiento</div>
+<a class="card" href="https://variety.com/2026/tv/global/sky-italia-italian-broadcaster-rai-fabrizio-salini-evp-1236977729/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">Sky Italia Appoints Former Italian State Broadcaster RAI Chief Fabrizio Salini as EVP of Sports, News, and Entertainment</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">variety.com/2026/gaming/news/legends-of-avantris-3-mill…</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">variety.com/2026/tv/global/sky-italia-italian-broadcast…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -123,16 +150,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Samsung TV Plus expande canal Kardashian FAST a seis mercados europeos</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/16/samsung-tv-plus-expands-kardashian-fast-channel-to-six-european-markets/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Sky Wifi alcanza un millón de hogares italianos, líder de banda ancha en Italia</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/17/sky-wifi-reaches-one-million-households-in-italy/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Samsung TV Plus expands Kardashian FAST Channel to six European markets</div>
+<div class="card-title">Sky Wifi reaches one million households in Italy</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/16/samsung-tv-plus-expands-…</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/17/sky-wifi-reaches-one-mil…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -141,16 +168,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">HBO Max expande partnership YouTube Primetime Channels a Europa y Australia</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/16/hbo-max-expands-youtube-primetime-channels-partnership-to-europe-and-australia/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Shinkai Makoto revela 'Window Between Us', secuela de Suzume para 2027</div>
+<a class="card" href="https://variety.com/2026/film/news/shinkai-makoto-suzume-follow-up-title-window-between-us-1236977683/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">HBO Max expands YouTube Primetime Channels partnership to Europe and Australia</div>
+<div class="card-title">Shinkai Makoto Reveals 'Suzume' Follow-Up Is Titled 'Window Between Us,' Sets 2027 Japan Release</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/16/hbo-max-expands-youtube-…</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">variety.com/2026/film/news/shinkai-makoto-suzume-follow…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -159,52 +186,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Ligue 1 lanza canal FAST gratuito en Samsung TV Plus UK e Irlanda</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/16/ligue-1-launches-free-live-football-channel-on-samsung-tv-plus-in-uk-and-ireland/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">RisingJoy se alía con Sockets para adaptar manga y novelas ligeras japonesas en micro-anime vertical</div>
+<a class="card" href="https://deadline.com/2026/12/vertical-micro-anime-sockets-risingjoy-japan-1237253013/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Ligue 1 launches free live football channel on Samsung TV Plus in UK and Ireland</div>
+<div class="card-title">RisingJoy Partners With Sockets To Adapt Japanese Stories Into Vertical Micro-Anime</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/16/ligue-1-launches-free-li…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">wedotv Big Stories migra de streaming a Freeview terrestre</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/16/wedotv-big-stories-moves-from-streaming-to-terrestrial-freeview/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">wedotv Big Stories moves from streaming to terrestrial Freeview</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/16/wedotv-big-stories-moves…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Redge Technologies impulsa lanzamiento de nuevo servicio eir TV en Irlanda</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/16/redge-technologies-powers-recent-launch-of-new-eir-tv/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Redge Technologies powers recent launch of new eir TV</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/16/redge-technologies-power…</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">deadline.com/2026/12/vertical-micro-anime-sockets-risin…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -218,16 +209,70 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#e74c3c">MEDIOS Y TELEVISIÓN</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Harry Potter HBO estrena con protesta de derechos trans por postura de J.K. Rowling</div>
-<a class="card" href="https://variety.com/2026/tv/global/harry-potter-premiere-trans-rights-protesters-jk-rowling-1236973737/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">'Nocturne' renovada para Temporada 2 en Apple TV+ antes del final de Temporada 1</div>
+<a class="card" href="https://deadline.com/2026/12/nocturne-renewed-season-2-apple-tv-1237252707/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Harry Potter' HBO Premiere Draws Trans Rights Protesters Over J.K. Rowling's Views: 'Stop Funding Rowling's Hate'</div>
+<div class="card-title">'Nocturne' Renewed For Season 2 At Apple TV</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">deadline.com/2026/12/nocturne-renewed-season-2-apple-tv…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">'Unaccustomed Earth': Freida Pinto lidera drama magistral sobre amor, pérdida y amistad en Netflix</div>
+<a class="card" href="https://variety.com/2026/tv/reviews/unaccustomed-earth-review-netflix-1236973989/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Unaccustomed Earth' Review: Freida Pinto Leads a Masterful Drama About Love, Loss and Friendship</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">variety.com/2026/tv/reviews/unaccustomed-earth-review-n…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Kore-eda Hirokazu, Imanaka Kohei y Sunada Mami capturan gira de despedida de Arashi en documental Prime Video</div>
+<a class="card" href="https://variety.com/2026/tv/news/kore-eda-hirokazu-arashi-farewell-doc-1236977698/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Kore-eda Hirokazu, Imanaka Kohei and Sunada Mami Go Behind Arashi's Farewell Tour in Prime Video Documentary: 'A Truly Precious Opportunity' (EXCLUSIVE)</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">variety.com/2026/tv/news/kore-eda-hirokazu-arashi-farew…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Michael McKean se une a Edie Falco en drama legal 'Katie Greaves' de Fox</div>
+<a class="card" href="https://variety.com/2026/tv/news/michael-mckean-edie-falco-fox-katie-greaves-1236977087/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Michael McKean Joins Edie Falco in Fox Legal Drama 'Katie Greaves'</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
 <span class="card-date">16 dic</span>
-<span class="card-url">variety.com/2026/tv/global/harry-potter-premiere-trans-…</span>
+<span class="card-url">variety.com/2026/tv/news/michael-mckean-edie-falco-fox-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -236,16 +281,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">South Park Temporada 30 recupera título original, deja atrás 'South America'</div>
-<a class="card" href="https://variety.com/2026/tv/news/south-park-season-30-2027-south-america-title-change-1236976657/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Patrimonio de Michael Crichton demanda a Warner Bros. por millones en ganancias de 'ER'</div>
+<a class="card" href="https://variety.com/2026/tv/news/crichton-estate-er-profits-lawsuit-1236977164/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'South Park' Season 30 Sets 10 Episodes for 2027; Creators Drop 'South America' Title Change to 'Help Skydance's Push for $6 Billion in Post-Merger Savings'</div>
+<div class="card-title">Crichton Estate Sues for Millions in 'ER' Profits, Widening Battle With Warner Bros.</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
 <span class="card-date">16 dic</span>
-<span class="card-url">variety.com/2026/tv/news/south-park-season-30-2027-sout…</span>
+<span class="card-url">variety.com/2026/tv/news/crichton-estate-er-profits-law…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -254,34 +299,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Landman Temporada 3 revela primeras fotos, drama petrolero regresa a Paramount+ en 2027</div>
-<a class="card" href="https://variety.com/2026/tv/news/landman-season-3-first-look-2027-1236976626/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">'Doctor Foster' Temporada 3: Suranne Jones busca "feliz para siempre" en regreso de thriller BBC el Año Nuevo</div>
+<a class="card" href="https://deadline.com/2026/12/doctor-foster-season-3-trailer-bbc-suranne-jones-1237253008/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Landman' Reveals Season 3 First-Look Photos, Oil Industry Drama to Return in Early 2027</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">variety.com/2026/tv/news/landman-season-3-first-look-20…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Lincoln Lawyer Temporada 5 (final) estrena 11 de febrero en Netflix</div>
-<a class="card" href="https://deadline.com/2026/12/the-lincoln-lawyer-premiere-date-season-5-photos-1237251758/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'The Lincoln Lawyer' Sets Premiere Date For Fifth &amp; Final Season As First-Look Images Drop</div>
+<div class="card-title">Doctor Foster Is Chasing Her Happily-Ever-After In Trailer For BBC Thriller's Return</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">deadline.com/2026/12/the-lincoln-lawyer-premiere-date-s…</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">deadline.com/2026/12/doctor-foster-season-3-trailer-bbc…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -290,106 +317,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Stick renovada para Temporada 3 en Apple TV con Owen Wilson</div>
-<a class="card" href="https://deadline.com/2026/12/stick-renewed-season-3-apple-tv-owen-wilson-golf-comedy-1237251230/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Clark Gable IA actúa por primera vez en 65 años en microdrama Shortical 'The King of Hollywood'</div>
+<a class="card" href="https://deadline.com/2026/12/clark-gable-ai-microdrama-series-1237252780/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Apple TV's 'Stick' Scores Season 3 Renewal</div>
+<div class="card-title">Clark Gable Set For His First Screen Role In 65 Years — Well, The AI Version Of Him</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">deadline.com/2026/12/stick-renewed-season-3-apple-tv-ow…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Dan Soder lanza especial stand-up Netflix 'Back In Mill Valley' en enero</div>
-<a class="card" href="https://deadline.com/2026/12/dan-soder-new-special-back-in-mill-valley-release-date-netflix-1237251243/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Comedian Dan Soder Sets January Release For First Hour-Long Netflix Special 'Back In Mill Valley'</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">deadline.com/2026/12/dan-soder-new-special-back-in-mill…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Christa Miller (Shrinking) firma con UTA para representación completa</div>
-<a class="card" href="https://deadline.com/2026/12/shrinking-star-christa-miller-signs-with-uta-1237251933/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'Shrinking' Star Christa Miller Signs With UTA</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">deadline.com/2026/12/shrinking-star-christa-miller-sign…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Leonardo DiCaprio y Angelina Jolie producen documental sobre Raoni, Guardián del Amazonas</div>
-<a class="card" href="https://deadline.com/2026/12/chief-raoni-doc-narrated-leonardo-dicaprio-angelina-jolie-1237252235/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Leonardo DiCaprio &amp; Angelina Jolie On Board Doc About "Guardian Of The Amazon"</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">deadline.com/2026/12/chief-raoni-doc-narrated-leonardo-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Focus Features ficha película Citizen con Himesh Patel y Adria Arjona</div>
-<a class="card" href="https://deadline.com/2026/12/citizen-himesh-patel-adria-arjona-john-cho-proximity-media-1237251234/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Focus Features Boards Aneesh Chaganty's Next Film 'Citizen' With Himesh Patel, Adria Arjona And John Cho In Talks To Star; Proximity Media And Search Party Producing</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">deadline.com/2026/12/citizen-himesh-patel-adria-arjona-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">CNN y Apple alían documentales árticos con Bill Weir en Vision Pro</div>
-<a class="card" href="https://variety.com/2026/tv/news/cnn-apple-vision-pro-bill-weir-arctic-documentary-1236976011/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">CNN, Apple Team Up to Put Bill Weir's Arctic Documentary on Vision Pro Headsets (EXCLUSIVE)</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">variety.com/2026/tv/news/cnn-apple-vision-pro-bill-weir…</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">deadline.com/2026/12/clark-gable-ai-microdrama-series-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -400,37 +337,19 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="section">
-<div class="section-label" style="color:#9b59b6">PUBLICIDAD</div>
+<div class="section-label" style="color:#9b59b6">REDES SOCIALES</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">NBCUniversal lanza capacidad de 'viral moments' para publicistas globales</div>
-<a class="card" href="https://variety.com/2026/tv/news/nbcuniversal-advertisers-travel-content-going-viral-1236976255/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#9b59b6">TikTok golpeada con multa récord de €1.91B de la UE por características "adictivas", debe eliminarlas</div>
+<a class="card" href="https://deadline.com/2026/12/tiktok-hit-2b-european-union-fine-addictive-features-1237253028/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#9b59b6"></div>
 <div class="card-body">
-<div class="card-title">NBCU Plans to Help Advertisers Travel With Content Going Viral</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">variety.com/2026/tv/news/nbcuniversal-advertisers-trave…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">NBCUniversal revela innovaciones publicitarias en fandom y eventos en vivo</div>
-<a class="card" href="https://deadline.com/2026/12/nbcuniversal-ad-innovations-fandom-live-events-youtube-1237250610/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
-<div class="card-body">
-<div class="card-title">NBCUniversal Unveils Ad Innovations Focused On Fandom And Live Events, Touts YouTube Team-Up</div>
+<div class="card-title">TikTok Hit With $2B European Union Fine Over 'Addictive Features'</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">deadline.com/2026/12/nbcuniversal-ad-innovations-fandom…</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">deadline.com/2026/12/tiktok-hit-2b-european-union-fine-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -439,16 +358,93 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">Sam's Club debuta unidades publicitarias en tienda con retargeting Meta</div>
-<a class="card" href="https://www.adweek.com/commerce/sams-club-debuts-in-store-ad-units-meta-retargeting/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#9b59b6">TikTok sancionado con €1.91B de la UE: "La aplicación funciona como una máquina tragamonedas"</div>
+<a class="card" href="https://www.theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-design-features" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#9b59b6"></div>
 <div class="card-body">
-<div class="card-title">Sam's Club Debuts In-Store Ad Units, Meta Retargeting</div>
+<div class="card-title">TikTok hit with record $1.6 billion EU fine over 'addictive' design</div>
 <div class="card-meta">
-<span class="card-source">Adweek</span>
+<span class="card-source">The Verge</span>
+<span class="card-sep">·</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">theverge.com/tech/1058002/tiktok-eu-dsa-fine-addictive-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-label" style="color:#e67e22">REGULACIÓN</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e67e22">BBC advierte a personal judío no compartir información "confidencial" con investigación antisemitismo</div>
+<a class="card" href="https://deadline.com/2026/12/bbc-jewish-staff-confidential-info-antisemitism-inquiry-1237252998/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e67e22"></div>
+<div class="card-body">
+<div class="card-title">BBC Warns Jewish Staff Not To Share "Confidential" Information With External Antisemitism Inquiry</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">deadline.com/2026/12/bbc-jewish-staff-confidential-info…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e67e22">Reducción de cuota BBC genera acusaciones de "Poll Tax": nuevo modelo de financiación desafía a hogares solo streaming</div>
+<a class="card" href="https://www.hollywoodreporter.com/business/business-news/bbc-fee-drop-but-uk-homes-only-streaming-netflix-must-pay-1236778089/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e67e22"></div>
+<div class="card-body">
+<div class="card-title">BBC Fee Cut Draws "Poll Tax" Charge: What the New Funding Model Means for the U.K. Broadcaster and Streaming-Only Homes</div>
+<div class="card-meta">
+<span class="card-source">The Hollywood Reporter</span>
+<span class="card-sep">·</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">hollywoodreporter.com/business/business-news/bbc-fee-dr…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e67e22">Radiodifusores portugueses proponen cierre de DTT para 2031, transición a televisión por internet</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/17/portuguese-broadcasters-propose-dtt-shutdown-by-2031/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e67e22"></div>
+<div class="card-body">
+<div class="card-title">Portuguese broadcasters propose DTT shutdown by 2031</div>
+<div class="card-meta">
+<span class="card-source">Broadband TV News</span>
+<span class="card-sep">·</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/17/portuguese-broadcasters-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e67e22">Gobierno británico pide expansión masiva de producción de noticias digitales locales BBC</div>
+<a class="card" href="https://pressgazette.co.uk/news/government-calls-for-massive-expansion-in-bbc-local-digital-news-output/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e67e22"></div>
+<div class="card-body">
+<div class="card-title">Government calls for massive expansion in BBC local digital news output</div>
+<div class="card-meta">
+<span class="card-source">Press Gazette (UK)</span>
 <span class="card-sep">·</span>
 <span class="card-date">16 dic</span>
-<span class="card-url">adweek.com/commerce/sams-club-debuts-in-store-ad-units-…</span>
+<span class="card-url">pressgazette.co.uk/news/government-calls-for-massive-ex…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -456,48 +452,28 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </a>
 </div>
 
-<div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">OpenGlass nombra Bill Condon primer Chief Revenue Officer</div>
-<a class="card" href="https://tvnewscheck.com/business/article/openglass-appoints-bill-condon-as-first-chief-revenue-officer/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
-<div class="card-body">
-<div class="card-title">OpenGlass Appoints Bill Condon As First Chief Revenue Officer</div>
-<div class="card-meta">
-<span class="card-source">TVNewsCheck</span>
-<span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">tvnewscheck.com/business/article/openglass-appoints-bil…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
 </div>
 
+<div class="section">
+<div class="section-label" style="color:#f39c12">PUBLICIDAD</div>
+
 <div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">Marketers buscan publicidades distintivas; debaten límites de producción de creadores</div>
-<a class="card" href="https://digiday.com/marketing/marketers-seeking-distinctive-ads-mull-limits-of-creator-led-production/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
+<div class="group-title" style="border-left-color:#f39c12">Dentsu automatiza configuración de campañas YouTube, prepara terreno para compra publicitaria agentica</div>
+<a class="card" href="https://digiday.com/media-buying/dentsu-is-automating-youtube-campaign-set-up-to-lay-the-groundwork-for-agentic-buying/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
-<div class="card-title">Marketers seeking distinctive ads mull limits of creator-led production</div>
+<div class="card-title">Dentsu is automating YouTube campaign set-up to lay the groundwork for agentic buying</div>
 <div class="card-meta">
 <span class="card-source">Digiday</span>
 <span class="card-sep">·</span>
-<span class="card-date">16 dic</span>
-<span class="card-url">digiday.com/marketing/marketers-seeking-distinctive-ads…</span>
+<span class="card-date">17 dic</span>
+<span class="card-url">digiday.com/media-buying/dentsu-is-automating-youtube-c…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
 <div class="card-check"></div>
 </a>
-</div>
-
-</div>
-
-<div class="section">
-<div class="section-label" style="color:#e67e22">IA</div>
-
-<div class="group
+</div
 <script>
 /* ── Añadir card-check a todas las cards que no lo tengan ── */
 document.querySelectorAll('.card').forEach(function(card) {
