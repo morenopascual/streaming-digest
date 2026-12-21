@@ -1,0 +1,19 @@
+AC2ALITY DIGEST · MAC
+
+Antes de empezar: hace falta Python 3.10 o superior.
+Si no lo tienes, descárgalo de https://www.python.org/downloads/macos/ e instálalo.
+(Si no estás seguro, abre la app igualmente: te avisará si falta.)
+
+1. Descomprime el zip y mueve la carpeta "Ac2ality Digest" a Documentos o Aplicaciones.
+2. Haz clic derecho en "Abrir Ac2ality Digest.command" y elige "Abrir".
+   La primera vez macOS pregunta si quieres abrirlo porque viene de internet: pulsa "Abrir".
+   Si no te deja, ve a Ajustes del Sistema > Privacidad y seguridad y pulsa "Abrir igualmente".
+3. La primera vez tarda 1 o 2 minutos en prepararse. Las siguientes, se abre al momento.
+4. Se abre una ventana de Terminal junto a la app: minimízala, pero no la cierres mientras la usas.
+5. Pulsa "Actualizar" para descargar las noticias del día.
+
+Las secciones, palabras clave y medios se cambian desde el botón de ajustes de la app.
+
+Opcional, para tener una app normal sin Terminal: en Terminal, ejecuta
+  bash construir_app_mac.sh
+dentro de esta carpeta. Genera "Ac2ality Digest.app" en la carpeta dist.

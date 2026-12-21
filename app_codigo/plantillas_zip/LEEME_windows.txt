@@ -1,0 +1,12 @@
+AC2ALITY DIGEST · WINDOWS
+
+1. Descomprime el zip en una carpeta tuya (por ejemplo, Documentos o Escritorio).
+   No la abras desde dentro del zip.
+2. Haz doble clic en "Ac2ality Digest.exe".
+3. Si Windows muestra "Windows protegió su PC", pulsa "Más información" y luego
+   "Ejecutar de todas formas". Sale porque la app no está firmada.
+4. Pulsa "Actualizar" para descargar las noticias del día.
+
+No hace falta instalar nada más. La carpeta _internal y los archivos fetch_digest.py
+y configuracion_digest.json tienen que quedarse junto al .exe.
+Las secciones, palabras clave y medios se cambian desde el botón de ajustes de la app.

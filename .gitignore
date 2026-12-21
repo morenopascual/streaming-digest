@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+build/
+dist/
+.claude/
+.remember/
+# Solo en el ordenador de Teresa: app compilada, copias y archivos de trabajo
+Ac2ality Digest.exe
+_internal/
+copias_seguridad/
+para_compartir/
+resumen_diario/
+IDEAS IA AC2ALITY/
+tendencias_google.json
+*.docx

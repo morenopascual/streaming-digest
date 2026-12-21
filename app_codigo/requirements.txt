@@ -1,0 +1,6 @@
+# App de escritorio y su empaquetado
+feedparser>=6.0
+tzdata>=2024.1
+certifi>=2024.2
+pywebview>=5.0
+pyinstaller>=6.6

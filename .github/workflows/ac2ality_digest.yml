@@ -1,13 +1,16 @@
-name: Daily Streaming Digest
+name: Ac2ality News Digest
+
 on:
   schedule:
-    - cron: '0 5 * * *'
+    - cron: '30 6 * * *'   # 08:30 Madrid aprox. en horario de verano
   workflow_dispatch:
+
 jobs:
-  fetch-and-commit:
+  update-digest:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+
     steps:
       - name: Checkout repositorio
         uses: actions/checkout@v4
@@ -18,9 +21,9 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependencias
-        run: pip install feedparser requests anthropic
+        run: pip install feedparser
 
-      - name: Ejecutar fetch_digest.py
+      - name: Buscar noticias
         run: python fetch_digest.py
 
       - name: Commit y push de digest.json
@@ -28,11 +31,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add digest.json
-          git diff --staged --quiet || (git pull --rebase origin main && git commit -m "digest: actualización automática $(date -u +%Y-%m-%d)" && git push)
-
-      - name: Generate HTML with Claude
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python generate_html.py
+          git diff --staged --quiet || git commit -m "digest: actualización automática $(date -u +%Y-%m-%d)"
+          git push

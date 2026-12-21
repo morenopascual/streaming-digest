@@ -1,583 +1,1551 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digest Streaming &amp; VOD — Atresmedia</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;background:#f2f2f7;color:#1c1c1e;font-size:16px}
-a{color:inherit;text-decoration:none}
-.container{max-width:680px;margin:0 auto;padding:16px 0 52px}
-.section{margin-bottom:28px}
-.section-label{font-size:12px;font-weight:700;letter-spacing:.09em;color:#8e8e93;text-transform:uppercase;padding:0 16px 8px}
-.group{background:#fff;border-radius:12px;overflow:hidden;margin:0 12px 10px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
-.group-title{font-size:14px;font-weight:600;color:#1c1c1e;padding:13px 15px 11px;border-bottom:1px solid #f2f2f7;line-height:1.4;background:#fafafa;border-left-width:3px;border-left-style:solid}
-.card{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;border-bottom:1px solid #f2f2f7;cursor:pointer;transition:background .1s;text-decoration:none}
-.card:last-child{border-bottom:none}
-.card:hover{background:#f9f9f9}
-.card.selected{background:#e8f4f8}
-.card-accent{width:3px;min-height:44px;border-radius:2px;flex-shrink:0;margin-top:2px}
-.card-body{flex:1;min-width:0}
-.card-title{font-size:15px;font-weight:500;line-height:1.45;color:#1c1c1e;margin-bottom:6px}
-.card-meta{display:flex;align-items:center;gap:5px;overflow:hidden;flex-wrap:wrap}
-.card-source{font-size:12px;font-weight:600;color:#8e8e93;flex-shrink:0}
-.card-sep{font-size:10px;color:#c7c7cc;flex-shrink:0}
-.card-url{font-size:12px;color:#c7c7cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-date{font-size:12px;color:#aaaaaa;flex-shrink:0}
-.card-ext{font-size:12px;color:#007aff;margin-left:auto;flex-shrink:0;padding-left:8px}
-.card-check{display:none;width:20px;height:20px;border-radius:50%;border:2px solid #c7c7cc;flex-shrink:0;align-self:center;transition:all .15s}
-body.select-mode .card-check{display:flex;align-items:center;justify-content:center}
-.card.selected .card-check{background:#007aff;border-color:#007aff}
-.card.selected .card-check::after{content:"✓";color:#fff;font-size:11px;font-weight:700}
-.analysis{background:#fff;border-radius:12px;margin:0 12px;box-shadow:0 1px 3px rgba(0,0,0,.07);overflow:hidden}
-.analysis-header{background:#1c1c1e;color:#fff;padding:12px 15px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.analysis-row{padding:13px 15px;border-bottom:1px solid #f2f2f7}
-.analysis-row:last-child{border-bottom:none}
-.analysis-label{font-size:12px;font-weight:700;color:#007aff;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
-.analysis-text{font-size:14px;color:#3a3a3c;line-height:1.6}
-.btn-update{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;background:#007aff;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:opacity .15s;text-decoration:none}
-.btn-update:hover{opacity:.85}
-.btn-update:disabled{opacity:.5;cursor:default}
-.btn-select{background:#f2f2f7;color:#1c1c1e}
-.btn-select.active{background:#007aff;color:#fff}
-body.select-mode .card{user-select:none}
-body.select-mode .card:hover{background:#f0f6ff}
-.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px}
-.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
-.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
-.save-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e5ea;padding:12px 20px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:20;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
-.save-bar.visible{display:flex}
-.save-bar-text{font-size:14px;color:#3a3a3c;font-weight:500}
-.btn-save{background:#007aff;color:#fff;padding:10px 20px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
-.btn-save:disabled{opacity:.5;cursor:default}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:100;white-space:nowrap}
-.toast.show{opacity:1}
-</style>
-<style>
-/* ── Header layout ── */
-.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px}
-.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
-.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
-/* ── Botones header ── */
-.btn-update{display:inline-flex !important;align-items:center;gap:5px;padding:8px 14px;background:#007aff;color:#fff !important;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:opacity .15s;text-decoration:none}
-.btn-update:hover{opacity:.85}
-.btn-update:disabled{opacity:.5;cursor:default}
-.btn-select{background:#f2f2f7 !important;color:#1c1c1e !important}
-.btn-select.active{background:#007aff !important;color:#fff !important}
-/* ── Modo selección ── */
-body.select-mode .card{user-select:none}
-body.select-mode .card:hover{background:#f0f6ff}
-.card-check{display:none;width:20px;height:20px;border-radius:50%;border:2px solid #c7c7cc;flex-shrink:0;align-self:center;transition:all .15s}
-body.select-mode .card-check{display:flex;align-items:center;justify-content:center}
-.card.selected .card-check{background:#007aff;border-color:#007aff}
-.card.selected .card-check::after{content:"✓";color:#fff;font-size:11px;font-weight:700}
-.card.selected{background:#f0f6ff}
-/* ── Barra inferior guardar ── */
-.save-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e5e5ea;padding:12px 20px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:20;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
-.save-bar.visible{display:flex}
-.save-bar-text{font-size:14px;color:#3a3a3c;font-weight:500}
-.btn-save{background:#007aff;color:#fff;padding:10px 20px;border:none;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer}
-.btn-save:disabled{opacity:.5;cursor:default}
-/* ── Toast ── */
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:100;white-space:nowrap}
-.toast.show{opacity:1}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AC2ALITY · Digest de noticias</title>
+  <style>
+    :root {
+      --bg: #F3F7FF;
+      --bg-soft: #DFE9FF;
+      --surface: #ffffff;
+      --surface-soft: #F3F7FF;
+      --text: #07101E;
+      --muted: #4A5B78;
+      --muted-2: #8FA3C7;
+      --border: #DCE6FA;
+      --shadow: 0 1px 3px rgba(7, 16, 30, .05);
+      --accent: #07101E;
+      --accent-soft: #EAF0FF;
+      --blue: #01B0F5;
+      --blue-dark: #018FCB;
+      --green: #0e9f6e;
+      --orange: #f59e0b;
+      --red: #e5484d;
+      --purple: #7c3aed;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 16, 30, .97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #0F1B30;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: baseline;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      font-size: 22px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-logo .num {
+      color: var(--blue);
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(223, 233, 255, .18);
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    h1 {
+      font-size: 16px;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .subtitle {
+      margin-top: 2px;
+      font-size: 12.5px;
+      color: rgba(223, 233, 255, .62);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border: 1px solid rgba(223, 233, 255, .16);
+      border-radius: 999px;
+      background: transparent;
+      color: #DFE9FF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .12s ease, background .12s ease, opacity .12s ease, border-color .12s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: rgba(223, 233, 255, .08);
+      border-color: rgba(223, 233, 255, .3);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #07101E;
+      border-color: var(--blue);
+    }
+
+    .btn-primary:hover {
+      background: #1ec0ff;
+      border-color: #1ec0ff;
+    }
+
+    .btn.active {
+      background: var(--blue);
+      color: #07101E;
+      border-color: var(--blue);
+    }
+
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 22px 20px 80px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      position: sticky;
+      top: 78px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: calc(100vh - 96px);
+      overflow-y: auto;
+      padding-bottom: 10px;
+    }
+
+    .sidebar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-card-highlight {
+      border-color: var(--blue);
+      background: linear-gradient(180deg, #fff 0%, var(--accent-soft) 100%);
+    }
+
+    .sidebar-title {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sidebar-summary-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .sidebar-stat {
+      min-width: 0;
+    }
+
+    .sidebar-stat-label {
+      color: var(--muted);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .sidebar-stat-value {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-card-highlight .sidebar-stat-value {
+      color: var(--blue-dark);
+    }
+
+    .sidebar-stat-note {
+      margin-top: 2px;
+      color: var(--muted-2);
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input,
+    .select {
+      width: 100%;
+      height: 38px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 0 12px;
+      outline: none;
+      transition: border-color .12s ease, background .12s ease;
+    }
+
+    .input::placeholder {
+      color: var(--muted-2);
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: var(--blue);
+      background: #fff;
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar-actions .btn {
+      width: 100%;
+    }
+
+    .select-all-btn {
+      display: none;
+    }
+
+    body.select-mode .select-all-btn {
+      display: inline-flex;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 2px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .status-row strong {
+      color: var(--text);
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--blue-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .feed {
+      min-width: 0;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 2px 13px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .section-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .section-count {
+      color: var(--muted-2);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* ===== NEWS CARDS ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 24px rgba(1, 176, 245, .16);
+    }
+
+    .card.selected {
+      background: var(--accent-soft);
+      border-color: var(--blue);
+    }
+
+    .card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+      background: var(--accent);
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-media-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, .82);
+      letter-spacing: -.02em;
+    }
+
+    .card-media-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(7, 16, 30, .25);
+    }
+
+    .card-media-score {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(7, 16, 30, .72);
+      backdrop-filter: blur(4px);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .card-body {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 15px 15px;
+    }
+
+    .card-title {
+      font-size: 15.5px;
+      line-height: 1.32;
+      font-weight: 760;
+      letter-spacing: -.01em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card-summary {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.48;
+      margin: 0 0 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 650;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-sep {
+      color: var(--muted-2);
+    }
+
+    .url-short {
+      max-width: 160px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--muted-2);
+    }
+
+    .card-sensitive {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff1f2;
+      color: #b4232a;
+      font-size: 10.5px;
+      font-weight: 700;
+      align-self: flex-start;
+    }
+
+    .keywords {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+    }
+
+    .keyword {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 650;
+      max-width: 110px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .keywords:empty {
+      display: none;
+    }
+
+    .card-media img + .card-media-fallback {
+      display: none;
+    }
+
+    .card-media.no-image .card-media-fallback {
+      display: flex;
+    }
+
+    .card-check {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border: 2px solid #fff;
+      border-radius: 999px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(7, 16, 30, .55);
+      z-index: 2;
+    }
+
+    body.select-mode .card-check {
+      display: flex;
+    }
+
+    body.select-mode .card-media-score {
+      display: none;
+    }
+
+    .card.selected .card-check {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .card.selected .card-check::after {
+      content: "✓";
+    }
+
+    .empty,
+    .error,
+    .loading {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 46px 22px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .empty-title {
+      font-size: 17px;
+      color: var(--text);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .save-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: none;
+      background: rgba(7, 16, 30, .97);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid #0F1B30;
+      box-shadow: 0 -2px 16px rgba(7, 16, 30, .2);
+    }
+
+    .save-bar.visible {
+      display: block;
+    }
+
+    .save-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .save-text {
+      font-size: 14px;
+      color: #DFE9FF;
+      font-weight: 700;
+    }
+
+    .save-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 74px;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .footer {
+      color: var(--muted-2);
+      text-align: center;
+      font-size: 12px;
+      padding: 30px 0 10px;
+    }
+
+    @media (max-width: 1180px) {
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        max-height: none;
+        overflow-y: visible;
+      }
+
+      .sidebar-summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .sidebar-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .save-inner {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .save-actions .btn {
+        flex: 1;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="site-header">
-  <div>
-    <h1>Digest Streaming &amp; VOD</h1>
-    <p>18/12/2026 &nbsp;·&nbsp; Atresmedia</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">ac<span class="num">2</span>ality</div>
+        <div class="brand-divider"></div>
+        <div class="brand-text">
+          <h1>Digest de noticias</h1>
+          <p class="subtitle" id="subtitle">Cargando noticias recientes…</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-card sidebar-card-highlight">
+        <div class="sidebar-title">Resumen</div>
+        <div class="sidebar-summary-grid">
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Visibles</div>
+            <div class="sidebar-stat-value" id="visible-count">—</div>
+            <div class="sidebar-stat-note" id="total-count-note">de — totales</div>
+          </div>
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Categorías</div>
+            <div class="sidebar-stat-value" id="category-count">—</div>
+            <div class="sidebar-stat-note">automática</div>
+          </div>
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Fuentes</div>
+            <div class="sidebar-stat-value" id="source-count">—</div>
+            <div class="sidebar-stat-note" id="error-count-note">— con aviso</div>
+          </div>
+          <div class="sidebar-stat">
+            <div class="sidebar-stat-label">Ventana</div>
+            <div class="sidebar-stat-value" id="window-hours">—</div>
+            <div class="sidebar-stat-note">horas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-card" aria-label="Filtros">
+        <div class="sidebar-title">Filtros</div>
+        <div class="field">
+          <label class="field-label" for="search-input">Buscar</label>
+          <input class="input" id="search-input" type="search" placeholder="Titular, fuente, categoría, keyword…" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="category-filter">Categoría</label>
+          <select class="select" id="category-filter">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="source-filter">Fuente</label>
+          <select class="select" id="source-filter">
+            <option value="">Todas las fuentes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="sort-filter">Orden</label>
+          <select class="select" id="sort-filter">
+            <option value="score">Ordenar por relevancia</option>
+            <option value="date">Ordenar por fecha</option>
+            <option value="source">Ordenar por fuente</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-title">Acciones</div>
+        <div class="sidebar-actions">
+          <button class="btn" id="reload-btn" type="button">↻ Recargar</button>
+          <button class="btn" id="clear-filters-btn" type="button">Limpiar filtros</button>
+          <button class="btn btn-primary" id="select-btn" type="button">Seleccionar</button>
+          <button class="btn select-all-btn" id="select-all-btn" type="button">Seleccionar todo</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="feed">
+      <div class="status-row">
+        <div id="status-text">Preparando digest…</div>
+        <div class="chips" id="active-chips"></div>
+      </div>
+
+      <section id="content">
+        <div class="loading">
+          <div class="empty-icon">⌛</div>
+          <div class="empty-title">Cargando digest</div>
+          <div>Se está leyendo el archivo <strong>digest.json</strong>.</div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Digest estático para AC2ALITY · Datos cargados desde digest.json · Sin Anthropic / sin IA generativa
+      </footer>
+    </div>
+  </main>
+
+  <div class="save-bar" id="save-bar">
+    <div class="save-inner">
+      <div class="save-text" id="save-text">0 noticias seleccionadas</div>
+      <div class="save-actions">
+        <button class="btn" id="copy-selected-btn" type="button">Copiar selección</button>
+        <button class="btn" id="save-local-btn" type="button">Guardar curación local</button>
+        <button class="btn" id="export-selected-btn" type="button">Descargar JSON</button>
+        <button class="btn" id="export-markdown-btn" type="button">Descargar Markdown</button>
+      </div>
+    </div>
   </div>
-  <div style="display:flex;gap:8px;flex-shrink:0">
-    <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
-    <button class="btn-update btn-select" id="btn-select" onclick="toggleSelect()">Seleccionar</button>
-    <button class="btn-update" id="update-btn" onclick="triggerUpdate()">↻ Actualizar</button>
-  </div>
-</div>
-<div class="save-bar" id="save-bar">
-  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
-  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
-</div>
-<div class="toast" id="toast"></div>
 
-<div class="container">
+  <div class="toast" id="toast"></div>
 
-<div class="section">
-<div class="section-label" style="color:#2980b9">PLATAFORMAS Y SECTOR</div>
+  <script>
+    const CATEGORY_COLORS = {
+      "IA Y TECNOLOGÍA": "#0A68F5",
+      "JÓVENES Y SOCIEDAD": "#7734BA",
+      "FAMOSOS E INFLUENCERS": "#D63387",
+      "MÚSICA, SERIES Y GAMING": "#C2540A",
+      "DEPORTES": "#A86F00",
+      "SUCESOS": "#3374D6",
+      "POLÍTICA": "#AD2638",
+      "MUNDO": "#266EAD",
+      "SALUD Y CIENCIA": "#098227",
+      "LO MÁS COMENTADO": "#224E63",
+      "OTRAS": "#224E63",
+    };
 
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix confirmó acuerdo de Copas Mundiales 2030 y 2034 — $3.5B–$4B</div>
-<a class="card" href="https://deadline.com/2026/12/netflix-fifa-world-cup-rights-2030-2034-1237253586/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Netflix And FIFA Confirm Streaming Exclusive In U.S. For 2030 And 2034 World Cup Tournaments</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">deadline.com/2026/12/netflix-fifa-world-cup-rights-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    const STORAGE_KEY = "ac2alityDigestCurated";
 
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Viu expande catálogo: 2.000+ horas de microdramas y dramas medianos para 2027</div>
-<a class="card" href="https://variety.com/2026/tv/news/asian-streamer-viu-2000-hours-microdramas-2027-1236978658/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Asian Streamer Viu Lines Up 2,000-Plus Hours of Microdramas and Mid-Form Series for 2027</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">variety.com/2026/tv/news/asian-streamer-viu-2000-ho…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    let digest = null;
+    let allArticles = [];
+    let filteredArticles = [];
+    let selectedIds = new Set();
+    let selectMode = false;
 
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Anime generó $5.04B para Netflix en 2025 — 11.1% de ingresos totales</div>
-<a class="card" href="https://variety.com/2026/tv/news/anime-5-billion-netflix-2025-parrot-analytics-1236978663/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Anime Was Worth $5 Billion to Netflix in 2025, Matching More Than a Third of Its Revenue Growth</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">variety.com/2026/tv/news/anime-5-billion-netflix-2…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    const els = {
+      subtitle: document.getElementById("subtitle"),
+      visibleCount: document.getElementById("visible-count"),
+      totalCountNote: document.getElementById("total-count-note"),
+      categoryCount: document.getElementById("category-count"),
+      sourceCount: document.getElementById("source-count"),
+      errorCountNote: document.getElementById("error-count-note"),
+      windowHours: document.getElementById("window-hours"),
+      searchInput: document.getElementById("search-input"),
+      categoryFilter: document.getElementById("category-filter"),
+      sourceFilter: document.getElementById("source-filter"),
+      sensitiveFilter: { value: "", addEventListener() {} },
+      sortFilter: document.getElementById("sort-filter"),
+      statusText: document.getElementById("status-text"),
+      activeChips: document.getElementById("active-chips"),
+      content: document.getElementById("content"),
+      reloadBtn: document.getElementById("reload-btn"),
+      clearFiltersBtn: document.getElementById("clear-filters-btn"),
+      selectBtn: document.getElementById("select-btn"),
+      selectAllBtn: document.getElementById("select-all-btn"),
+      saveBar: document.getElementById("save-bar"),
+      saveText: document.getElementById("save-text"),
+      copySelectedBtn: document.getElementById("copy-selected-btn"),
+      saveLocalBtn: document.getElementById("save-local-btn"),
+      exportSelectedBtn: document.getElementById("export-selected-btn"),
+      exportMarkdownBtn: document.getElementById("export-markdown-btn"),
+      toast: document.getElementById("toast")
+    };
 
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Amazon Fire TV amplía contenido de creadores a 75.000 vídeos</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/amazon-fire-tv-expands-creator-content-to-75000-videos/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Amazon Fire TV expands creator content to 75,000 videos</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/amazon-fire-tv-expa…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    async function loadDigest() {
+      setLoadingState();
 
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Channel 5 integra miles de horas de contenido de Warner Bros. Discovery tras compra de Skydance</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/5-brings-discovery-channels-into-streaming-service-following-skydance-takeover/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">5 brings Discovery channels into streaming service following Skydance takeover</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/5-brings-discovery-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+      try {
+        const response = await fetch(`./digest.json?ts=${Date.now()}`, { cache: "no-store" });
 
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">WOW de Sky Deutschland lanza en Titan OS en Alemania</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/17/sky-deutschlands-wow-launches-on-titan-os-in-germany/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Sky Deutschland's WOW launches on Titan OS in Germany</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/17/sky-deutschlands-w…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+        if (!response.ok) {
+          throw new Error(`No se pudo cargar digest.json (${response.status})`);
+        }
 
-</div>
+        digest = await response.json();
+        allArticles = normalizeDigestArticles(digest);
+        selectedIds.clear();
 
-<div class="section">
-<div class="section-label" style="color:#e74c3c">MEDIOS Y TELEVISIÓN</div>
+        populateFilters(allArticles);
+        applyFilters();
+        updateSummary();
+        updateSaveBar();
 
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">'The Gilded Age' Temporada 4: récord de audiencia con 5.4M visualizadores en episodio penúltimo</div>
-<a class="card" href="https://variety.com/2026/tv/news/gilded-age-viewership-high-season-4-episode-7-1236978487/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'Gilded Age' Hits New Viewership High With Season 4 Penultimate Episode</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">variety.com/2026/tv/news/gilded-age-viewership-high…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+        showToast("Digest actualizado");
+      } catch (error) {
+        renderError(error);
+      }
+    }
 
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Eddie Murphy: 'The Chairman' recibe orden de serie en Peacock con Guy Ritchie director</div>
-<a class="card" href="https://variety.com/2026/tv/news/eddie-murphy-the-chairman-peacock-guy-ritchie-butterworth-1236978377/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Eddie Murphy Drama Series 'The Chairman' Ordered at Peacock; Guy Ritchie to Direct, John-Henry Butterworth &amp; Georgia Lee Board as Showrunners</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">variety.com/2026/tv/news/eddie-murphy-the-chairman-p…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    function setLoadingState() {
+      els.statusText.textContent = "Leyendo digest.json…";
+      els.content.innerHTML = `
+        <div class="loading">
+          <div class="empty-icon">⌛</div>
+          <div class="empty-title">Cargando digest</div>
+          <div>Se está leyendo el archivo <strong>digest.json</strong>.</div>
+        </div>
+      `;
+    }
 
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">'Unaccustomed Earth': Netflix adapta historias de Jhumpa Lahiri con mesa de Acción de Gracias</div>
-<a class="card" href="https://variety.com/2026/tv/news/unaccustomed-earth-jhumpa-lahiri-stories-netflix-1236975039/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">How Netflix's 'Unaccustomed Earth' Puts Jhumpa Lahiri's Characters Around One Thanksgiving Table – and Why Its Creative Team Doubts Hollywood Has Changed</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">variety.com/2026/tv/news/unaccustomed-earth-jhumpa…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    function normalizeDigestArticles(data) {
+      let articles = [];
 
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Justin Timberlake: nuevos detalles en Apple TV docuserie — abuso infantil y revelación de Britney</div>
-<a class="card" href="https://deadline.com/2026/12/justin-timberlake-apple-tv-sexually-abused-as-toddler-1237254199/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Justin Timberlake Tells Apple TV Series He Was Sexually Abused As A Toddler</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">deadline.com/2026/12/justin-timberlake-apple-tv-sex…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+      if (Array.isArray(data.articles)) {
+        articles = data.articles;
+      } else if (Array.isArray(data.sources)) {
+        articles = data.sources.flatMap(source => {
+          return (source.articles || []).map(article => ({
+            ...article,
+            source: article.source || source.name
+          }));
+        });
+      }
 
-</div>
+      return dedupeArticles(
+        articles
+          .filter(article => article && article.title && article.url)
+          .map((article, index) => ({
+            id: article.id || makeId(article.url || article.title || String(index)),
+            title: article.title || "(sin título)",
+            url: article.url || "#",
+            url_short: article.url_short || shortUrl(article.url || ""),
+            image: article.image || "",
+            source: article.source || "Fuente n.d.",
+            published: article.published || "",
+            published_local: article.published_local || article.published || "",
+            published_iso: article.published_iso || "",
+            category: article.category || "OTRAS",
+            score: Number(article.score || 0),
+            matched_keywords: Array.isArray(article.matched_keywords) ? article.matched_keywords : [],
+            category_keywords: Array.isArray(article.category_keywords) ? article.category_keywords : [],
+            is_sensitive: Boolean(article.is_sensitive),
+            sensitive_terms: Array.isArray(article.sensitive_terms) ? article.sensitive_terms : [],
+            num_outlets: Number(article.num_outlets || 1),
+            other_sources: Array.isArray(article.other_sources) ? article.other_sources : [],
+            summary: article.summary || ""
+          }))
+      );
+    }
 
-<div class="section">
-<div class="section-label" style="color:#9b59b6">REDES SOCIALES</div>
+    function dedupeArticles(articles) {
+      const seen = new Set();
+      const output = [];
 
-<div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">'Big Brother' UK: episodio más denunciado de 2026 con 20.276 quejas a Ofcom</div>
-<a class="card" href="https://variety.com/2026/tv/global/big-brother-uk-most-complained-2026-1236978690/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#9b59b6"></div>
-<div class="card-body">
-<div class="card-title">'Big Brother' is U.K.'s Most Complained About Show of 2026 Thanks to Contestants Omar and Rhianna's 'Toxic' Relationship</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">variety.com/2026/tv/global/big-brother-uk-most-compla…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+      articles.forEach(article => {
+        const key = canonicalUrl(article.url) || normalizeText(article.title);
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        output.push(article);
+      });
 
-</div>
+      return output;
+    }
 
-<div class="section">
-<div class="section-label" style="color:#e67e22">REGULACIÓN</div>
+    function populateFilters(articles) {
+      const categories = uniqueSorted(articles.map(article => article.category || "OTRAS"));
+      const sources = uniqueSorted(articles.flatMap(article => [article.source || "Fuente n.d.", ...article.other_sources.map(o => o.name)]));
 
-<div class="group">
-<div class="group-title" style="border-left-color:#e67e22">NOS y Vodafone Portugal buscan aprobación UE para venture publicidad dirigida en TV</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/nos-and-vodafone-seek-eu-approval-for-targeted-tv-advertising-venture/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e67e22"></div>
-<div class="card-body">
-<div class="card-title">NOS and Vodafone seek EU approval for targeted TV advertising venture</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/nos-and-vodafone-se…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+      els.categoryFilter.innerHTML = `<option value="">Todas las categorías</option>` +
+        categories.map(category => `<option value="${escapeAttr(category)}">${escapeHtml(category)}</option>`).join("");
 
-<div class="group">
-<div class="group-title" style="border-left-color:#e67e22">ARD/ZDF: autoridad alemana aprueba empresa conjunta tecnología streaming pública</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/german-competition-authority-approves-joint-ard-zdf-streaming-venture/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e67e22"></div>
-<div class="card-body">
-<div class="card-title">German competition authority approves joint ARD/ZDF streaming venture</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/german-competition-a…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+      els.sourceFilter.innerHTML = `<option value="">Todas las fuentes</option>` +
+        sources.map(source => `<option value="${escapeAttr(source)}">${escapeHtml(source)}</option>`).join("");
+    }
 
-<div class="group">
-<div class="group-title" style="border-left-color:#e67e22">Ofcom: nuevos requisitos accesibilidad para streamers — LumoTV advierte sobre lenguaje de signos</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/lumotv-calls-for-deaf-led-programming-under-new-ofcom-streaming-rules/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e67e22"></div>
-<div class="card-body">
-<div class="card-title">LumoTV calls for deaf-led programming under new Ofcom streaming rules</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/lumotv-calls-for-de…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    function applyFilters() {
+      const query = normalizeText(els.searchInput.value || "");
+      const category = els.categoryFilter.value;
+      const source = els.sourceFilter.value;
+      const sensitive = els.sensitiveFilter.value;
+      const sortBy = els.sortFilter.value;
 
-<div class="group">
-<div class="group-title" style="border-left-color:#e67e22">Michigan aprueba ley: políticos deben divulgar pagos a influencers</div>
-<a class="card" href="https://tvnewscheck.com/regulation/article/michigan-passes-bill-binding-politicians-to-disclose-payments-to-influencers/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e67e22"></div>
-<div class="card-body">
-<div class="card-title">Michigan Passes Bill Binding Politicians To Disclose Payments To Influencers</div>
-<div class="card-meta">
-<span class="card-source">TVNewsCheck</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">tvnewscheck.com/regulation/article/michigan-passes-b…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+      filteredArticles = allArticles.filter(article => {
+        if (category && article.category !== category) return false;
+        if (source && article.source !== source && !article.other_sources.some(o => o.name === source)) return false;
+        if (sensitive === "yes" && !article.is_sensitive) return false;
+        if (sensitive === "no" && article.is_sensitive) return false;
 
-</div>
+        if (query) {
+          const haystack = normalizeText([
+            article.title,
+            article.summary,
+            article.source,
+            article.category,
+            ...(article.matched_keywords || []),
+            ...(article.sensitive_terms || [])
+          ].join(" "));
 
-<div class="section">
-<div class="section-label" style="color:#f39c12">PUBLICIDAD</div>
+          if (!haystack.includes(query)) return false;
+        }
 
-<div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Dentsu automatiza configuración de campañas YouTube, prepara compra publicitaria agentica</div>
-<a class="card" href="https://digiday.com/media-buying/dentsu-is-automating-youtube-campaign-set-up-to-lay-the-groundwork-for-agentic-buying/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
-<div class="card-body">
-<div class="card-title">Dentsu is automating YouTube campaign set-up to lay the groundwork for agentic buying</div>
-<div class="card-meta">
-<span class="card-source">Digiday</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">digiday.com/media-buying/dentsu-is-automating-youtu…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+        return true;
+      });
 
-<div class="group">
-<div class="group-title" style="border-left-color:#f39c12">YouTube cambia co-visualización: CPMs parecen más baratos para atraer anunciantes</div>
-<a class="card" href="https://www.adweek.com/convergent-tv/youtubes-co-viewing-change-makes-its-cpms-look-cheaper/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
-<div class="card-body">
-<div class="card-title">YouTube's Co-Viewing Change Makes Its CPMs Look Cheaper</div>
-<div class="card-meta">
-<span class="card-source">Adweek</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">adweek.com/convergent-tv/youtubes-co-viewing-change-m…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+      sortArticles(filteredArticles, sortBy);
+      render(filteredArticles);
+      updateSummary();
+      updateActiveChips();
+      updateSaveBar();
+    }
 
-<div class="group">
-<div class="group-title" style="border-left-color:#f39c12">5 mayores deals ad-tech 2026: de Publicis-LiveRamp a Walmart-Vibe</div>
-<a class="card" href="https://www.adweek.com/media/the-5-adtech-and-media-deals-that-defined-2026/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#f39c12"></div>
-<div class="card-body">
-<div class="card-title">The 5 Adtech and Media Deals that Defined 2026</div>
-<div class="card-meta">
-<span class="card-source">Adweek</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">adweek.com/media/the-5-adtech-and-media-deals-that-d…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    function sortArticles(articles, sortBy) {
+      articles.sort((a, b) => {
+        if (sortBy === "date") {
+          return dateValue(b) - dateValue(a) || b.score - a.score;
+        }
 
-</div>
+        if (sortBy === "source") {
+          return a.source.localeCompare(b.source, "es") || b.score - a.score;
+        }
 
-<div class="section">
-<div class="section-label" style="color:#16a085">ESTUDIOS E INFORMES</div>
+        return b.score - a.score || dateValue(b) - dateValue(a);
+      });
+    }
 
-<div class="group">
-<div class="group-title" style="border-left-color:#16a085">Navidad 2026: NFL transforma el 25 de diciembre en mayor día streaming — +48% audiencia</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/nfl-transforms-christmas-day-into-streamings-biggest-viewing-day/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#16a085"></div>
-<div class="card-body">
-<div class="card-title">NFL transforms Christmas Day into streaming's biggest viewing day</div>
-<div class="card-meta">
-<span class="card-source">Broadband TV News</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/nfl-transforms-chris…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+    function render(articles) {
+      if (!articles.length) {
+        els.content.innerHTML = `
+          <div class="empty">
+            <div class="empty-icon">🔎</div>
+            <div class="empty-title">No hay noticias con estos filtros</div>
+            <div>Prueba a cambiar la búsqueda, categoría, fuente o sensibilidad.</div>
+          </div>
+        `;
+        els.statusText.innerHTML = `No hay resultados visibles.`;
+        return;
+      }
 
-<div class="group">
-<div class="group-title" style="border-left-color:#16a085">2026 en revisión: Google Zero, licencias IA, consolidación — impacto en editores</div>
-<a class="card" href="https://digiday.com/media/media-briefing-google-zero-ai-licensing-consolidation-2026-in-review/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#16a085"></div>
-<div class="card-body">
-<div class="card-title">Media Briefing: Google Zero, AI licensing, consolidation – 2026 in review</div>
-<div class="card-meta">
-<span class="card-source">Digiday</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">digiday.com/media/media-briefing-google-zero-ai-lic…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
+      const grouped = groupByCategory(articles);
+      const html = Object.entries(grouped).map(([category, items]) => {
+        const color = CATEGORY_COLORS[category] || CATEGORY_COLORS.OTRAS;
 
-<div class="group">
-<div class="group-title" style="border-left-color:#16a085">City AM:
-<script>
-/* ── Añadir card-check a todas las cards que no lo tengan ── */
-document.querySelectorAll('.card').forEach(function(card) {
-  if (!card.querySelector('.card-check')) {
-    var chk = document.createElement('div');
-    chk.className = 'card-check';
-    card.appendChild(chk);
-  }
-});
+        return `
+          <section class="section">
+            <div class="section-header">
+              <div class="section-title">
+                <span class="section-dot" style="background:${color}"></span>
+                <span>${escapeHtml(category)}</span>
+              </div>
+              <div class="section-count">${items.length} noticia${items.length !== 1 ? "s" : ""}</div>
+            </div>
+            <div class="cards">
+              ${items.map(article => renderCard(article, color)).join("")}
+            </div>
+          </section>
+        `;
+      }).join("");
 
-/* ── Selección de cards (fase de captura para interceptar el <a> href) ── */
-document.addEventListener('click', function(e) {
-  var card = e.target.closest('.card');
-  if (!card || !document.body.classList.contains('select-mode')) return;
-  e.preventDefault();
-  card.classList.toggle('selected');
-  updateSaveBar();
-}, true);
+      els.content.innerHTML = html;
+      els.statusText.innerHTML = `<strong>${articles.length}</strong> noticias visibles de <strong>${allArticles.length}</strong> totales.`;
+    }
 
-function updateSaveBar() {
-  var n   = document.querySelectorAll('.card.selected').length;
-  var txt = document.getElementById('save-bar-text');
-  var btn = document.getElementById('btn-save');
-  var bar = document.getElementById('save-bar');
-  if (txt) txt.textContent = n + (n === 1 ? ' noticia seleccionada' : ' noticias seleccionadas');
-  if (btn) btn.disabled = n === 0;
-  if (bar) bar.classList.toggle('visible', n > 0);
-}
+    function categoryInitial(category) {
+      const clean = String(category || "").trim();
+      return clean ? clean.charAt(0).toUpperCase() : "?";
+    }
 
-function toggleSelect() {
-  var active = document.body.classList.toggle('select-mode');
-  var btn = document.getElementById('btn-select');
-  if (btn) btn.classList.toggle('active', active);
-  if (!active) {
-    document.querySelectorAll('.card.selected').forEach(function(c) { c.classList.remove('selected'); });
-    updateSaveBar();
-  }
-}
+    function renderCard(article, color) {
+      const selectedClass = selectedIds.has(article.id) ? " selected" : "";
+      const keywords = (article.matched_keywords || []).slice(0, 4);
+      const date = article.published_local || article.published || "sin fecha";
+      const summary = article.summary ? `<p class="card-summary">${escapeHtml(article.summary)}</p>` : "";
+      const sensitiveTag = "";
 
-function saveToBoard() {
-  var items = [];
-  document.querySelectorAll('.card.selected').forEach(function(card) {
-    items.push({
-      title:  (card.querySelector('.card-title')  || {}).textContent || '',
-      url:    card.href || '',
-      source: (card.querySelector('.card-source') || {}).textContent || '',
-      date:   (card.querySelector('.card-date')   || {}).textContent || '',
-      saved:  new Date().toISOString(),
-    });
-  });
-  var board = JSON.parse(localStorage.getItem('digestBoard') || '[]');
-  board = items.concat(board);
-  localStorage.setItem('digestBoard', JSON.stringify(board));
-  showToast(items.length + (items.length === 1 ? ' noticia guardada' : ' noticias guardadas'));
-  document.body.classList.remove('select-mode');
-  var btn = document.getElementById('btn-select');
-  if (btn) btn.classList.remove('active');
-  document.querySelectorAll('.card.selected').forEach(function(c) { c.classList.remove('selected'); });
-  updateSaveBar();
-}
+      const media = article.image
+        ? `<img src="${escapeAttr(article.image)}" alt="" loading="lazy" onerror="this.closest('.card-media').classList.add('no-image'); this.remove();">
+           <div class="card-media-fallback">${escapeHtml(categoryInitial(article.category))}</div>`
+        : `<div class="card-media-fallback">${escapeHtml(categoryInitial(article.category))}</div>`;
 
-function triggerUpdate() {
-  var btn = document.getElementById('update-btn');
-  if (btn) { btn.disabled = true; btn.textContent = '↻ Actualizando…'; }
-  fetch('https://api.github.com/repos/morenopascual/streaming-digest/actions/workflows/update-digest.yml/dispatches', {
-    method: 'POST',
-    headers: { 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ref: 'main' }),
-  }).then(function() {
-    showToast('Actualización iniciada — lista en ~2 min');
-  }).catch(function() {
-    showToast('Recarga la página para ver novedades');
-  }).finally(function() {
-    setTimeout(function() {
-      if (btn) { btn.disabled = false; btn.textContent = '↻ Actualizar'; }
-    }, 4000);
-  });
-}
+      return `
+        <a class="card${selectedClass}" href="${escapeAttr(article.url)}" target="_blank" rel="noopener" data-id="${escapeAttr(article.id)}">
+          <div class="card-media" style="background:${color}">
+            ${media}
+            <span class="card-media-tag" style="background:${color}">${escapeHtml(article.category)}</span>
+            <span class="card-media-score">Score ${escapeHtml(String(article.score || 0))}</span>
+            <div class="card-check"></div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(article.title)}</div>
+            ${summary}
+            ${sensitiveTag}
+            <div class="keywords">
+              ${keywords.map(keyword => `<span class="keyword">${escapeHtml(keyword)}</span>`).join("")}
+            </div>
+            <div class="card-meta">
+              <span>${escapeHtml(article.source)}</span>
+              ${article.num_outlets > 1 ? `<span class="meta-sep">·</span>
+              <span title="${escapeAttr(article.other_sources.map(o => o.name).join(", "))}">En ${article.num_outlets} medios</span>` : ""}
+              <span class="meta-sep">·</span>
+              <span>${escapeHtml(date)}</span>
+              <span class="meta-sep">·</span>
+              <span class="url-short">${escapeHtml(article.url_short || shortUrl(article.url))}</span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
 
-function showToast(msg) {
-  var t = document.getElementById('toast');
-  if (!t) return;
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(function() { t.classList.remove('show'); }, 2500);
-}
-</script>
+    function updateSummary() {
+      const categories = uniqueSorted(allArticles.map(article => article.category || "OTRAS"));
+      const sources = uniqueSorted(allArticles.map(article => article.source || "Fuente n.d."));
+      const errorCount = Number(digest?.sources_with_errors || 0);
+      const windowHours = digest?.window_hours || "—";
+      const date = digest?.date || "";
+      const generatedLocal = formatGeneratedDate(digest?.generated_at_local || digest?.generated_at || "");
+
+      els.visibleCount.textContent = String(filteredArticles.length || 0);
+      els.totalCountNote.textContent = `de ${allArticles.length} totales`;
+      els.categoryCount.textContent = String(categories.length || 0);
+      els.sourceCount.textContent = String(sources.length || 0);
+      els.errorCountNote.textContent = `${errorCount} con aviso`;
+      els.windowHours.textContent = String(windowHours);
+
+      els.subtitle.textContent = date
+        ? `${date} · ${allArticles.length} noticias · generado ${generatedLocal || "recientemente"}`
+        : `${allArticles.length} noticias cargadas`;
+    }
+
+    function updateActiveChips() {
+      const chips = [];
+
+      if (els.searchInput.value.trim()) chips.push(`Búsqueda: ${els.searchInput.value.trim()}`);
+      if (els.categoryFilter.value) chips.push(els.categoryFilter.value);
+      if (els.sourceFilter.value) chips.push(els.sourceFilter.value);
+      if (els.sensitiveFilter.value === "yes") chips.push("Solo sensibles");
+      if (els.sensitiveFilter.value === "no") chips.push("Sin sensibles");
+
+      els.activeChips.innerHTML = chips.map(chip => `<span class="chip">${escapeHtml(chip)}</span>`).join("");
+    }
+
+    function toggleSelectMode() {
+      selectMode = !selectMode;
+      document.body.classList.toggle("select-mode", selectMode);
+      els.selectBtn.classList.toggle("active", selectMode);
+      els.selectBtn.textContent = selectMode ? "Cancelar selección" : "Seleccionar";
+
+      if (!selectMode) {
+        selectedIds.clear();
+        document.querySelectorAll(".card.selected").forEach(card => card.classList.remove("selected"));
+      }
+
+      updateSaveBar();
+    }
+
+    function toggleSelectAll() {
+      if (!selectMode || !filteredArticles.length) return;
+
+      const allVisibleSelected = filteredArticles.every(article => selectedIds.has(article.id));
+
+      if (allVisibleSelected) {
+        filteredArticles.forEach(article => selectedIds.delete(article.id));
+      } else {
+        filteredArticles.forEach(article => selectedIds.add(article.id));
+      }
+
+      document.querySelectorAll(".card").forEach(card => {
+        card.classList.toggle("selected", selectedIds.has(card.dataset.id));
+      });
+
+      updateSaveBar();
+    }
+
+    function handleCardClick(event) {
+      const card = event.target.closest(".card");
+      if (!card || !selectMode) return;
+
+      event.preventDefault();
+
+      const id = card.dataset.id;
+      if (!id) return;
+
+      if (selectedIds.has(id)) {
+        selectedIds.delete(id);
+        card.classList.remove("selected");
+      } else {
+        selectedIds.add(id);
+        card.classList.add("selected");
+      }
+
+      updateSaveBar();
+    }
+
+    function getSelectedArticles() {
+      return allArticles.filter(article => selectedIds.has(article.id));
+    }
+
+    function updateSaveBar() {
+      const count = selectedIds.size;
+      els.saveBar.classList.toggle("visible", count > 0);
+      els.saveText.textContent = `${count} noticia${count !== 1 ? "s" : ""} seleccionada${count !== 1 ? "s" : ""}`;
+
+      if (filteredArticles.length && filteredArticles.every(article => selectedIds.has(article.id))) {
+        els.selectAllBtn.textContent = "Deseleccionar todo";
+      } else {
+        els.selectAllBtn.textContent = "Seleccionar todo";
+      }
+    }
+
+    async function copySelected() {
+      const selected = getSelectedArticles();
+
+      if (!selected.length) return;
+
+      const text = selected.map((article, index) => {
+        return [
+          `${index + 1}. ${article.title}`,
+          `${article.source} · ${article.published_local || article.published || "sin fecha"}`,
+          `Categoría: ${article.category} · Score: ${article.score}`,
+          article.url
+        ].join("\n");
+      }).join("\n\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Selección copiada");
+      } catch (error) {
+        showToast("No se pudo copiar automáticamente");
+      }
+    }
+
+    function saveSelectedLocal() {
+      const selected = getSelectedArticles();
+      if (!selected.length) return;
+
+      const current = readLocalCuration();
+      const byId = new Map(current.map(item => [item.id, item]));
+
+      selected.forEach(article => {
+        byId.set(article.id, {
+          ...article,
+          saved_at: new Date().toISOString()
+        });
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...byId.values()]));
+      showToast(`${selected.length} noticia${selected.length !== 1 ? "s" : ""} guardada${selected.length !== 1 ? "s" : ""} en curación local`);
+    }
+
+    function exportSelectedJson() {
+      const selected = getSelectedArticles();
+      if (!selected.length) return;
+
+      const payload = {
+        project: "ac2ality-curated-selection",
+        exported_at: new Date().toISOString(),
+        total_articles: selected.length,
+        articles: selected
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ac2ality-curacion-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+
+      showToast("JSON descargado");
+    }
+
+    function exportSelectedMarkdown() {
+      const selected = getSelectedArticles();
+      if (!selected.length) return;
+
+      const exportedAt = new Date().toISOString();
+
+      const header = [
+        "---",
+        "project: ac2ality-curated-selection",
+        `exported_at: ${exportedAt}`,
+        `total_articles: ${selected.length}`,
+        "---",
+        "",
+        "# Selección curada de noticias — AC2ALITY",
+        "",
+        `${selected.length} noticia${selected.length !== 1 ? "s" : ""} seleccionada${selected.length !== 1 ? "s" : ""} · exportado ${exportedAt}`,
+        ""
+      ].join("\n");
+
+      const body = selected.map((article, index) => {
+        const date = article.published_local || article.published || "sin fecha";
+        const keywords = (article.matched_keywords || []).join(", ") || "—";
+        const sensitiveTerms = (article.sensitive_terms || []).join(", ");
+
+        const lines = [
+          `## ${index + 1}. ${article.title}`,
+          "",
+          `- **Fuente:** ${article.source}`,
+          `- **Fecha:** ${date}`,
+          `- **Categoría:** ${article.category}`,
+          `- **Score:** ${article.score}`,
+          `- **Sensible:** ${article.is_sensitive ? `Sí (${sensitiveTerms || "sin detalle"})` : "No"}`,
+          `- **Keywords:** ${keywords}`,
+          `- **URL:** ${article.url}`,
+          ""
+        ];
+
+        if (article.summary) {
+          lines.push(article.summary, "");
+        }
+
+        return lines.join("\n");
+      }).join("\n---\n\n");
+
+      const markdown = `${header}\n${body}`;
+
+      const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `ac2ality-curacion-${new Date().toISOString().slice(0, 10)}.md`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+
+      showToast("Markdown descargado");
+    }
+
+    function readLocalCuration() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function clearFilters() {
+      els.searchInput.value = "";
+      els.categoryFilter.value = "";
+      els.sourceFilter.value = "";
+      els.sensitiveFilter.value = "";
+      els.sortFilter.value = "score";
+      applyFilters();
+      showToast("Filtros limpiados");
+    }
+
+    function renderError(error) {
+      els.subtitle.textContent = "Error al cargar digest.json";
+      els.statusText.textContent = "No se pudo cargar el digest.";
+      els.content.innerHTML = `
+        <div class="error">
+          <div class="empty-icon">⚠️</div>
+          <div class="empty-title">No se pudo cargar digest.json</div>
+          <div>${escapeHtml(error.message || String(error))}</div>
+          <br>
+          <div>En local, abre la página con un servidor simple, por ejemplo: <strong>python -m http.server</strong>.</div>
+        </div>
+      `;
+    }
+
+    function groupByCategory(articles) {
+      return articles.reduce((acc, article) => {
+        const category = article.category || "OTRAS";
+        if (!acc[category]) acc[category] = [];
+        acc[category].push(article);
+        return acc;
+      }, {});
+    }
+
+    function uniqueSorted(values) {
+      return [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+    }
+
+    function dateValue(article) {
+      if (article.published_iso) {
+        const value = Date.parse(article.published_iso);
+        return Number.isNaN(value) ? 0 : value;
+      }
+
+      const raw = article.published || article.published_local || "";
+      const match = raw.match(/(\d{2})\/(\d{2})\/(\d{4})\s+(\d{2}):(\d{2})/);
+      if (!match) return 0;
+
+      const [, dd, mm, yyyy, hh, min] = match;
+      return Date.parse(`${yyyy}-${mm}-${dd}T${hh}:${min}:00Z`) || 0;
+    }
+
+    function formatGeneratedDate(raw) {
+      if (!raw) return "";
+      const value = Date.parse(raw);
+      if (Number.isNaN(value)) return raw;
+
+      return new Intl.DateTimeFormat("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date(value));
+    }
+
+    function canonicalUrl(url) {
+      try {
+        const parsed = new URL(url);
+        return `${parsed.hostname.replace(/^www\./, "")}${parsed.pathname.replace(/\/$/, "")}`.toLowerCase();
+      } catch {
+        return url || "";
+      }
+    }
+
+    function shortUrl(url) {
+      try {
+        const parsed = new URL(url);
+        const value = `${parsed.hostname.replace(/^www\./, "")}${parsed.pathname}`;
+        return value.length > 70 ? `${value.slice(0, 69)}…` : value;
+      } catch {
+        return url.length > 70 ? `${url.slice(0, 69)}…` : url;
+      }
+    }
+
+    function makeId(value) {
+      let hash = 0;
+      const text = String(value);
+      for (let i = 0; i < text.length; i++) {
+        hash = ((hash << 5) - hash) + text.charCodeAt(i);
+        hash |= 0;
+      }
+      return `id-${Math.abs(hash)}`;
+    }
+
+    function normalizeText(text) {
+      return String(text || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replace(/`/g, "&#096;");
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 2300);
+    }
+
+    els.reloadBtn.addEventListener("click", loadDigest);
+    els.clearFiltersBtn.addEventListener("click", clearFilters);
+    els.selectBtn.addEventListener("click", toggleSelectMode);
+    els.selectAllBtn.addEventListener("click", toggleSelectAll);
+    els.searchInput.addEventListener("input", applyFilters);
+    els.categoryFilter.addEventListener("change", applyFilters);
+    els.sourceFilter.addEventListener("change", applyFilters);
+    els.sensitiveFilter.addEventListener("change", applyFilters);
+    els.sortFilter.addEventListener("change", applyFilters);
+    els.content.addEventListener("click", handleCardClick, true);
+    els.copySelectedBtn.addEventListener("click", copySelected);
+    els.saveLocalBtn.addEventListener("click", saveSelectedLocal);
+    els.exportSelectedBtn.addEventListener("click", exportSelectedJson);
+    els.exportMarkdownBtn.addEventListener("click", exportSelectedMarkdown);
+
+    loadDigest();
+  </script>
+</body>
+</html>
