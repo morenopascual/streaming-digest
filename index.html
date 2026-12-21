@@ -88,7 +88,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="site-header">
   <div>
     <h1>Digest Streaming &amp; VOD</h1>
-    <p>18/12/2026 &nbsp;·&nbsp; Atresmedia</p>
+    <p>21/12/2026 &nbsp;·&nbsp; Atresmedia</p>
   </div>
   <div style="display:flex;gap:8px;flex-shrink:0">
     <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
@@ -102,40 +102,28 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 <div class="toast" id="toast"></div>
 
+<div class="save-bar" id="save-bar">
+  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
+  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
+</div>
+<div class="toast" id="toast"></div>
+
 <div class="container">
 
 <div class="section">
 <div class="section-label" style="color:#2980b9">PLATAFORMAS Y SECTOR</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix confirmó acuerdo de Copas Mundiales 2030 y 2034 — $3.5B–$4B</div>
-<a class="card" href="https://deadline.com/2026/12/netflix-fifa-world-cup-rights-2030-2034-1237253586/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Netflix renueva derechos Copas Mundiales 2030-2034 — exclusiva en EE.UU.</div>
+<a class="card" href="https://variety.com/2026/tv/global/jo-nesbo-detective-hole-season-2-netflix-1236981231/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Netflix And FIFA Confirm Streaming Exclusive In U.S. For 2030 And 2034 World Cup Tournaments</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">deadline.com/2026/12/netflix-fifa-world-cup-rights-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Viu expande catálogo: 2.000+ horas de microdramas y dramas medianos para 2027</div>
-<a class="card" href="https://variety.com/2026/tv/news/asian-streamer-viu-2000-hours-microdramas-2027-1236978658/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Asian Streamer Viu Lines Up 2,000-Plus Hours of Microdramas and Mid-Form Series for 2027</div>
+<div class="card-title">'Jo Nesbø's Detective Hole' Renewed for Season 2 at Netflix</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">variety.com/2026/tv/news/asian-streamer-viu-2000-ho…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">variety.com/2026/tv/global/jo-nesbo-detective-hole-seas…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -144,16 +132,34 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Anime generó $5.04B para Netflix en 2025 — 11.1% de ingresos totales</div>
-<a class="card" href="https://variety.com/2026/tv/news/anime-5-billion-netflix-2025-parrot-analytics-1236978663/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">HBO Max: 'The Pitt' temporada 3 con Noah Wyle regresa 7 de enero</div>
+<a class="card" href="https://www.hollywoodreporter.com/tv/tv-news/the-pitt-season-3-trailer-noah-wyle-nice-learning-lessons-1236781354/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Anime Was Worth $5 Billion to Netflix in 2025, Matching More Than a Third of Its Revenue Growth</div>
+<div class="card-title">'The Pitt' Season Three Trailer: Noah Wyle's Dr. Robby Talks "Learning Some Lessons" in "Strange," Emotional Return</div>
+<div class="card-meta">
+<span class="card-source">The Hollywood Reporter</span>
+<span class="card-sep">·</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">hollywoodreporter.com/tv/tv-news/the-pitt-season-3-trai…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">King Jester: plataforma de comedia digital acoge 'Literally Criminal' de Courtney Michelle</div>
+<a class="card" href="https://variety.com/2026/tv/news/courtney-michelle-literally-criminal-series-king-jester-1236981297/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">TikTok Star Courtney Michelle Sets 'Literally Criminal' Series at Digital Comedy Platform King Jester</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">variety.com/2026/tv/news/anime-5-billion-netflix-2…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">variety.com/2026/tv/news/courtney-michelle-literally-cr…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -162,16 +168,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Amazon Fire TV amplía contenido de creadores a 75.000 vídeos</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/amazon-fire-tv-expands-creator-content-to-75000-videos/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Halo y Warcraft: Microsoft amplía alianza con Skydance para adaptaciones TV y cine</div>
+<a class="card" href="https://www.theverge.com/entertainment/1060075/microsoft-skydance-halo-movie-warcraft-tv-series" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Amazon Fire TV expands creator content to 75,000 videos</div>
+<div class="card-title">We're getting a Halo movie and Warcraft TV series</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">The Verge</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/amazon-fire-tv-expa…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">theverge.com/entertainment/1060075/microsoft-skydance-h…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -180,16 +186,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Channel 5 integra miles de horas de contenido de Warner Bros. Discovery tras compra de Skydance</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/5-brings-discovery-channels-into-streaming-service-following-skydance-takeover/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">LRT: broadcaster público lituano lanza en Titan OS por toda Europa</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/21/lithuanian-public-broadcaster-lrt-launches-on-titan-os/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">5 brings Discovery channels into streaming service following Skydance takeover</div>
+<div class="card-title">Lithuanian public broadcaster LRT launches on Titan OS</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/5-brings-discovery-…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/21/lithuanian-public-broadc…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -198,16 +204,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">WOW de Sky Deutschland lanza en Titan OS en Alemania</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/17/sky-deutschlands-wow-launches-on-titan-os-in-germany/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Mainstream Media expande en streaming vertical: 'Kleine Sünden' en EILIN formato 9:16</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/21/mainstream-media-expands-into-vertical-streaming/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Sky Deutschland's WOW launches on Titan OS in Germany</div>
+<div class="card-title">Mainstream Media expands into vertical streaming</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/17/sky-deutschlands-w…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/21/mainstream-media-expands…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -221,16 +227,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#e74c3c">MEDIOS Y TELEVISIÓN</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">'The Gilded Age' Temporada 4: récord de audiencia con 5.4M visualizadores en episodio penúltimo</div>
-<a class="card" href="https://variety.com/2026/tv/news/gilded-age-viewership-high-season-4-episode-7-1236978487/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">'The Gilded Age' T4 finale: giro inesperado y fichaje de Peter Gallagher para T5</div>
+<a class="card" href="https://deadline.com/2026/12/the-gilded-age-season-4-finale-julian-fellowes-1236978163/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Gilded Age' Hits New Viewership High With Season 4 Penultimate Episode</div>
+<div class="card-title">'The Gilded Age' Bosses on Why Oscar and Enid Wouldn't Adopt Marian's Baby, Ada's Heartbreak and Switching Showrunners for Season 5</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">variety.com/2026/tv/news/gilded-age-viewership-high…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">variety.com/2026/tv/news/the-gilded-age-season-4-finale…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -239,16 +245,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Eddie Murphy: 'The Chairman' recibe orden de serie en Peacock con Guy Ritchie director</div>
-<a class="card" href="https://variety.com/2026/tv/news/eddie-murphy-the-chairman-peacock-guy-ritchie-butterworth-1236978377/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">Lance Henriksen ('Aliens', 'Millennium') fallece a los 86 años</div>
+<a class="card" href="https://variety.com/2026/film/news/lance-henriksen-dead-aliens-millennium-1236981004/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Eddie Murphy Drama Series 'The Chairman' Ordered at Peacock; Guy Ritchie to Direct, John-Henry Butterworth &amp; Georgia Lee Board as Showrunners</div>
+<div class="card-title">Lance Henriksen, Star of 'Aliens,' 'Millennium,' Dies at 86</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">variety.com/2026/tv/news/eddie-murphy-the-chairman-p…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">variety.com/2026/film/news/lance-henriksen-dead-aliens-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -257,34 +263,34 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">'Unaccustomed Earth': Netflix adapta historias de Jhumpa Lahiri con mesa de Acción de Gracias</div>
-<a class="card" href="https://variety.com/2026/tv/news/unaccustomed-earth-jhumpa-lahiri-stories-netflix-1236975039/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">BBC Breakfast: Tina Daheley sustituye a Naga Munchetty en enero de 2027</div>
+<a class="card" href="https://deadline.com/2026/12/bbc-breakfast-tina-daheley-naga-munchetty-replacement-1237255558/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">How Netflix's 'Unaccustomed Earth' Puts Jhumpa Lahiri's Characters Around One Thanksgiving Table – and Why Its Creative Team Doubts Hollywood Has Changed</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">variety.com/2026/tv/news/unaccustomed-earth-jhumpa…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Justin Timberlake: nuevos detalles en Apple TV docuserie — abuso infantil y revelación de Britney</div>
-<a class="card" href="https://deadline.com/2026/12/justin-timberlake-apple-tv-sexually-abused-as-toddler-1237254199/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Justin Timberlake Tells Apple TV Series He Was Sexually Abused As A Toddler</div>
+<div class="card-title">'BBC Breakfast' Announces Tina Daheley As Naga Munchetty's Successor</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">deadline.com/2026/12/justin-timberlake-apple-tv-sex…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">deadline.com/2026/12/bbc-breakfast-tina-daheley-naga-mu…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Éxodo de producción en L.A.: actores como Annie Potts denuncian crisis en crew de televisión</div>
+<a class="card" href="https://www.hollywoodreporter.com/tv/tv-news/annie-potts-la-production-exodus-young-sheldon-coworkers-ubers-1236781306/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Annie Potts Speaks Out on L.A. Production Exodus, Claims Ex-'Young Sheldon' Colleagues Are "Driving Ubers," Losing Insurance</div>
+<div class="card-meta">
+<span class="card-source">The Hollywood Reporter</span>
+<span class="card-sep">·</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">hollywoodreporter.com/tv/tv-news/annie-potts-la-product…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -298,16 +304,34 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#9b59b6">REDES SOCIALES</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#9b59b6">'Big Brother' UK: episodio más denunciado de 2026 con 20.276 quejas a Ofcom</div>
-<a class="card" href="https://variety.com/2026/tv/global/big-brother-uk-most-complained-2026-1236978690/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#9b59b6">Hannah Stocking: 'Player' microdrama romántico de venganza en TikTok y PineDrama (29 dic)</div>
+<a class="card" href="https://variety.com/2026/digital/news/hannah-stocking-player-microdrama-tiktok-trailer-1236978737/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#9b59b6"></div>
 <div class="card-body">
-<div class="card-title">'Big Brother' is U.K.'s Most Complained About Show of 2026 Thanks to Contestants Omar and Rhianna's 'Toxic' Relationship</div>
+<div class="card-title">Hannah Stocking Stars in 'Player' Romantic-Revenge Microdrama, Premiering Exclusively on TikTok</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">variety.com/2026/tv/global/big-brother-uk-most-compla…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">variety.com/2026/digital/news/hannah-stocking-player-mi…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#9b59b6">Oobah Butler: 'Scams for a Better Tomorrow' en HBO destaca fraude en industrias</div>
+<a class="card" href="https://variety.com/2026/tv/news/oobah-butler-prince-of-cambodia-1236980449/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#9b59b6"></div>
+<div class="card-body">
+<div class="card-title">How a Comedian Scammed the Monarchy and Became Prince of Cambodia</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">variety.com/2026/tv/news/oobah-butler-prince-of-cambodi…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -321,16 +345,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#e67e22">REGULACIÓN</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e67e22">NOS y Vodafone Portugal buscan aprobación UE para venture publicidad dirigida en TV</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/nos-and-vodafone-seek-eu-approval-for-targeted-tv-advertising-venture/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e67e22">Francia: Televisions renueva derechos Coupe de France hasta 2031 en abierto</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/21/france-televisions-retains-coupe-de-france-rights-until-2031/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e67e22"></div>
 <div class="card-body">
-<div class="card-title">NOS and Vodafone seek EU approval for targeted TV advertising venture</div>
+<div class="card-title">France Télévisions retains Coupe de France rights until 2031</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/nos-and-vodafone-se…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/21/france-televisions-retai…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -339,16 +363,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e67e22">ARD/ZDF: autoridad alemana aprueba empresa conjunta tecnología streaming pública</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/german-competition-authority-approves-joint-ard-zdf-streaming-venture/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e67e22">Comisión Europea cierra queja sobre bloqueos antipiratería de LaLiga</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/21/european-commission-closes-complaint-over-laliga-anti-piracy-blocks/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e67e22"></div>
 <div class="card-body">
-<div class="card-title">German competition authority approves joint ARD/ZDF streaming venture</div>
+<div class="card-title">European Commission closes complaint over LaLiga anti-piracy blocks</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/german-competition-a…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/21/european-commission-clos…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -357,34 +381,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e67e22">Ofcom: nuevos requisitos accesibilidad para streamers — LumoTV advierte sobre lenguaje de signos</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/lumotv-calls-for-deaf-led-programming-under-new-ofcom-streaming-rules/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e67e22">Orange, Bouygues y Free adquieren SFR de Altice por €20.35B — reduce mercado de 4 a 3 operadores</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/21/orange-bouygues-and-free-sign-e20-35bn-sfr-takeover-agreement/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e67e22"></div>
 <div class="card-body">
-<div class="card-title">LumoTV calls for deaf-led programming under new Ofcom streaming rules</div>
+<div class="card-title">Orange, Bouygues and Free sign €20.35bn SFR takeover agreement</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/lumotv-calls-for-de…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e67e22">Michigan aprueba ley: políticos deben divulgar pagos a influencers</div>
-<a class="card" href="https://tvnewscheck.com/regulation/article/michigan-passes-bill-binding-politicians-to-disclose-payments-to-influencers/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e67e22"></div>
-<div class="card-body">
-<div class="card-title">Michigan Passes Bill Binding Politicians To Disclose Payments To Influencers</div>
-<div class="card-meta">
-<span class="card-source">TVNewsCheck</span>
-<span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">tvnewscheck.com/regulation/article/michigan-passes-b…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/21/orange-bouygues-and-free…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -398,16 +404,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#f39c12">PUBLICIDAD</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">Dentsu automatiza configuración de campañas YouTube, prepara compra publicitaria agentica</div>
-<a class="card" href="https://digiday.com/media-buying/dentsu-is-automating-youtube-campaign-set-up-to-lay-the-groundwork-for-agentic-buying/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#f39c12">Roku predice auge en costes deportivos, ads interactivos y gasto local 2027</div>
+<a class="card" href="https://www.adweek.com/convergent-tv/roku-predicts-a-surge-in-sports-costsinteractive-ads-and-local-spending-in-2027/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
-<div class="card-title">Dentsu is automating YouTube campaign set-up to lay the groundwork for agentic buying</div>
+<div class="card-title">Roku Predicts a Surge in Sports Costs, Interactive Ads and Local Spending in 2027</div>
 <div class="card-meta">
-<span class="card-source">Digiday</span>
+<span class="card-source">Adweek</span>
 <span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">digiday.com/media-buying/dentsu-is-automating-youtu…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">adweek.com/convergent-tv/roku-predicts-a-surge-in-sport…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -416,16 +422,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">YouTube cambia co-visualización: CPMs parecen más baratos para atraer anunciantes</div>
-<a class="card" href="https://www.adweek.com/convergent-tv/youtubes-co-viewing-change-makes-its-cpms-look-cheaper/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#f39c12">Stagwell: 'ads para bots' con Mobian — permite a marcas publicitar ante agentes IA</div>
+<a class="card" href="https://www.adweek.com/media/stagwell-agent-ads-brands-advertise-ai-mobian/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
-<div class="card-title">YouTube's Co-Viewing Change Makes Its CPMs Look Cheaper</div>
+<div class="card-title">Stagwell Sells Brands Ads Only Bots Will Read</div>
 <div class="card-meta">
 <span class="card-source">Adweek</span>
 <span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">adweek.com/convergent-tv/youtubes-co-viewing-change-m…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">adweek.com/media/stagwell-agent-ads-brands-advertise-ai…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -434,16 +440,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#f39c12">5 mayores deals ad-tech 2026: de Publicis-LiveRamp a Walmart-Vibe</div>
-<a class="card" href="https://www.adweek.com/media/the-5-adtech-and-media-deals-that-defined-2026/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#f39c12">Amazon integra Alexa shopping en Instinct — 20% de usuarios activos buscan recomendaciones</div>
+<a class="card" href="https://www.adweek.com/commerce/amazon-brings-alexa-for-shopping-to-instinct/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#f39c12"></div>
 <div class="card-body">
-<div class="card-title">The 5 Adtech and Media Deals that Defined 2026</div>
+<div class="card-title">Amazon Brings Alexa for Shopping to Instinct</div>
 <div class="card-meta">
 <span class="card-source">Adweek</span>
 <span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">adweek.com/media/the-5-adtech-and-media-deals-that-d…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">adweek.com/commerce/amazon-brings-alexa-for-shopping-to…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -454,19 +460,19 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="section">
-<div class="section-label" style="color:#16a085">ESTUDIOS E INFORMES</div>
+<div class="section-label" style="color:#16a085">IA</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#16a085">Navidad 2026: NFL transforma el 25 de diciembre en mayor día streaming — +48% audiencia</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/18/nfl-transforms-christmas-day-into-streamings-biggest-viewing-day/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#16a085">OpenAI: modelo experimental EIM1 entrenó 'hija' e escribió poesía sin indicación</div>
+<a class="card" href="https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#16a085"></div>
 <div class="card-body">
-<div class="card-title">NFL transforms Christmas Day into streaming's biggest viewing day</div>
+<div class="card-title">OpenAI says an experimental AI model unexpectedly trained a 'daughter' and wrote poetry</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">The Verge</span>
 <span class="card-sep">·</span>
-<span class="card-date">18 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/18/nfl-transforms-chris…</span>
+<span class="card-date">21 dic</span>
+<span class="card-url">theverge.com/ai-artificial-intelligence/1060034/openai-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -475,25 +481,8 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#16a085">2026 en revisión: Google Zero, licencias IA, consolidación — impacto en editores</div>
-<a class="card" href="https://digiday.com/media/media-briefing-google-zero-ai-licensing-consolidation-2026-in-review/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#16a085"></div>
-<div class="card-body">
-<div class="card-title">Media Briefing: Google Zero, AI licensing, consolidation – 2026 in review</div>
-<div class="card-meta">
-<span class="card-source">Digiday</span>
-<span class="card-sep">·</span>
-<span class="card-date">17 dic</span>
-<span class="card-url">digiday.com/media/media-briefing-google-zero-ai-lic…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#16a085">City AM:
+<div class="group-title" style="border-left-color:#16a085">OpenAI lanza 'ChatGPT para Marketing' antes de IPO</div>
+<a class="card" href="https://tvnewscheck.com/ai/article/openai-unveils-chatgpt-for-marketing-ahead-of-ipo/" target="_
 <script>
 /* ── Añadir card-check a todas las cards que no lo tengan ── */
 document.querySelectorAll('.card').forEach(function(card) {
