@@ -11,7 +11,7 @@ from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
 ROOT = Path(SPECPATH).parent
 APP_NAME = "Ac2ality Digest"
-VERSION = "2.3.0"
+VERSION = "2.4.0"
 IS_MAC = sys.platform == "darwin"
 
 datas = [(str(ROOT / "web"), "web")]

@@ -1,10 +1,13 @@
 /* ──────────────────────────────────────────────────────────────────────────
    Ac2ality Digest · lógica de la interfaz
-   Funciona en dos modos:
+   Funciona en tres modos:
      · desktop → dentro de la app de Windows/macOS. Puede descargar noticias
                  al momento (/api/refresh) y muestra el progreso en directo.
-     · web     → iPhone / navegador (PWA). Lee el digest.json que GitHub
-                 Actions publica varias veces al día.
+     · server  → iPad, iPhone, Android y navegador, con el servidor de
+                 servidor_web/. Igual que el escritorio: actualiza al momento
+                 y permite cambiar los ajustes, que son comunes al equipo.
+     · web     → solo lectura (PWA). Lee el digest.json que GitHub Actions
+                 publica.
    ────────────────────────────────────────────────────────────────────────── */
 (() => {
   "use strict";
@@ -12,6 +15,8 @@
   const RUNTIME = document.querySelector('meta[name="ac2-runtime"]')?.content || "web";
   const TOKEN = document.querySelector('meta[name="ac2-token"]')?.content || "";
   const IS_DESKTOP = RUNTIME === "desktop";
+  const IS_SERVER = RUNTIME === "server";
+  const CAN_REFRESH = IS_DESKTOP || IS_SERVER;
   const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const IS_STANDALONE = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 
@@ -46,7 +51,7 @@
     view: "ac2alityView",
   };
 
-  const AUTO_REFRESH_AFTER_MIN = 120;   // escritorio: si el digest tiene más de 2 h, se actualiza solo al abrir
+  const AUTO_REFRESH_AFTER_MIN = 120;   // escritorio y servidor: si el digest tiene más de 2 h, se actualiza solo al abrir
 
   // ── Estado ────────────────────────────────────────────────────────────────
   const state = {
@@ -129,12 +134,18 @@
     showToast.timer = setTimeout(() => els.toast.classList.remove("show"), ms);
   }
 
+  /** En la versión web, si la sesión ha caducado se vuelve a la página de acceso. */
+  function checkSession(response) {
+    if (IS_SERVER && response.status === 401) location.replace("/entrar");
+  }
+
   async function api(path, options = {}) {
     const response = await fetch(path, {
       cache: "no-store",
       ...options,
       headers: { "Content-Type": "application/json", "X-Ac2-Token": TOKEN, ...(options.headers || {}) },
     });
+    checkSession(response);
     if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
     return response.json();
   }
@@ -142,6 +153,7 @@
   // ── Carga del digest ──────────────────────────────────────────────────────
   async function fetchDigest() {
     const response = await fetch(`digest.json?ts=${Date.now()}`, { cache: "no-store" });
+    checkSession(response);
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`No se pudo leer el digest (${response.status})`);
     return response.json();
@@ -495,7 +507,7 @@
 
   function renderFooter() {
     const d = state.digest;
-    const where = IS_DESKTOP ? "App de escritorio" : (IS_STANDALONE ? "App iPhone" : "Versión web");
+    const where = IS_DESKTOP ? "App de escritorio" : (IS_STANDALONE ? "App web" : "Versión web");
     els.footer.innerHTML = `ac2ality · ${where}${d ? ` · ${d.total_feeds || ""} fuentes · ventana de ${d.window_hours || 12} h` : ""} · <button class="link-btn" type="button" data-action="help">Ayuda</button>`;
   }
 
@@ -508,10 +520,10 @@
       <div class="welcome">
         <div class="brand-logo">ac<span>2</span>ality</div>
         <h3>Bienvenida al digest de noticias</h3>
-        <p>${IS_DESKTOP
+        <p>${CAN_REFRESH
           ? "Vamos a revisar ahora las fuentes de noticias para preparar tu primer digest. Tarda alrededor de medio minuto y podrás ver el progreso en todo momento."
           : "Todavía no hay noticias publicadas. En cuanto se genere el siguiente digest aparecerá aquí automáticamente."}</p>
-        <button class="btn btn-primary" type="button" data-action="refresh">${IS_DESKTOP ? "Cargar noticias" : "Comprobar de nuevo"}</button>
+        <button class="btn btn-primary" type="button" data-action="refresh">${CAN_REFRESH ? "Cargar noticias" : "Comprobar de nuevo"}</button>
       </div>`;
   }
 
@@ -632,8 +644,13 @@
     }
     const blob = new Blob([content], { type: `${mime};charset=utf-8` });
     const file = new File([blob], filename, { type: mime });
-    if (IS_IOS && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: filename }); return; } catch (e) { if (e.name === "AbortError") return; }
+    if (IS_IOS) {
+      // Safari no comparte .md ni .json con su tipo propio: se prueba también como texto.
+      const shareable = [file, new File([blob], filename, { type: "text/plain" }),
+        new File([blob], `${filename}.txt`, { type: "text/plain" })].find((f) => navigator.canShare?.({ files: [f] }));
+      if (shareable) {
+        try { await navigator.share({ files: [shareable], title: filename }); return; } catch (e) { if (e.name === "AbortError") return; }
+      }
     }
     const url = URL.createObjectURL(blob);
     const link = Object.assign(document.createElement("a"), { href: url, download: filename });
@@ -768,15 +785,15 @@
     els.drawerTitle.textContent = "Ayuda";
     const install = IS_DESKTOP ? "" : `
       <div class="drawer-section">
-        <h3>Instalar en el iPhone</h3>
+        <h3>Instalar en el iPad o el iPhone</h3>
         <div class="tip">${IS_STANDALONE ? "✅ Ya la estás usando como app." :
-          "Abre esta página en <strong>Safari</strong>, pulsa <strong>Compartir</strong> (el cuadrado con la flecha) y elige <strong>Añadir a pantalla de inicio</strong>. Tendrás el icono de ac2ality y se abrirá a pantalla completa, también sin conexión."}</div>
+          "Abre esta página en <strong>Safari</strong>, pulsa <strong>Compartir</strong> (el cuadrado con la flecha) y elige <strong>Añadir a pantalla de inicio</strong>. Tendrás el icono de ac2ality y se abrirá a pantalla completa. Sin conexión podrás leer las últimas noticias cargadas."}</div>
       </div>`;
     els.drawerBody.innerHTML = `
       ${install}
       <div class="drawer-section">
         <h3>Actualizar noticias</h3>
-        <div class="tip">${IS_DESKTOP
+        <div class="tip">${CAN_REFRESH
           ? "Pulsa <strong>Actualizar</strong> arriba a la derecha. Verás cómo se consulta cada fuente en directo; puedes seguir leyendo mientras tanto. Si abres la app y las noticias tienen más de 2 horas, se actualizan solas."
           : "Las noticias se generan automáticamente varias veces al día. Pulsa <strong>Actualizar</strong> para traer la última versión publicada."}</div>
       </div>
@@ -986,7 +1003,7 @@
         ${[["secciones", "Secciones"], ["palabras", "Palabras clave"], ["medios", "Medios"], ["copias", "Copias"]].map(([k, l]) =>
           `<button type="button" class="seg${cfg.tab === k ? " active" : ""}" data-action="cfg-tab" data-tab="${k}">${l}</button>`).join("")}
       </div>
-      <p class="cfg-status">${esc(status)}</p>
+      <p class="cfg-status">${esc(status)}${IS_SERVER ? " · Los cambios que guardes los verá todo el equipo." : ""}</p>
       ${cfg.errors.length ? `<div class="tip cfg-bad"><strong>No se ha guardado:</strong><ul>${cfg.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>` : ""}
       ${cfg.tab === "secciones" ? renderConfigSections() : cfg.tab === "palabras" ? renderConfigWords() : cfg.tab === "medios" ? renderConfigSources() : renderConfigBackups()}
       <div class="cfg-bar${cfgDirty() ? " dirty" : ""}">
@@ -1118,9 +1135,9 @@
     });
   }
 
-  // ── Actualización (escritorio: en directo · web: última publicada) ──────
+  // ── Actualización (escritorio y servidor: en directo · web: última publicada) ──
   async function startRefresh() {
-    if (!IS_DESKTOP) return refreshWeb();
+    if (!CAN_REFRESH) return refreshWeb();
     if (state.job?.running) { showOverlay(); return; }
     try {
       state.overlayMinimized = false;
@@ -1143,7 +1160,7 @@
 
   function setRefreshBusy(busy, label) {
     els.refreshBtn.classList.toggle("busy", busy);
-    els.refreshBtn.disabled = busy && !IS_DESKTOP;
+    els.refreshBtn.disabled = busy && !CAN_REFRESH;
     els.refreshLabel.textContent = busy ? (label || "Actualizando…") : "Actualizar";
   }
 
@@ -1155,13 +1172,21 @@
     setRefreshBusy(true);
     renderJob(job);
     clearInterval(state.pollTimer);
-    state.pollTimer = setInterval(pollJob, 300);
+    state.pollTimer = setInterval(pollJob, IS_SERVER ? 1000 : 300);
   }
 
   async function pollJob() {
     try {
       const job = await api("/api/status");
       state.job = job;
+      if (job.phase === "idle") {              // el servidor se ha reiniciado a mitad
+        clearInterval(state.pollTimer);
+        setRefreshBusy(false);
+        els.miniProgress.hidden = true;
+        hideOverlay();
+        showToast("La actualización se ha interrumpido. Pulsa Actualizar para repetirla.", 4200);
+        return;
+      }
       renderJob(job);
       if (!job.running) {
         clearInterval(state.pollTimer);
@@ -1368,7 +1393,7 @@
       if (kind === "open-trend") return openTrend(action.dataset.term);
       if (kind === "show-trends") { state.filters.category = TRENDS_TAB; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
       if (await onConfigAction(kind, action)) return;
-      if (kind === "refresh") return IS_DESKTOP ? startRefresh() : refreshWeb();
+      if (kind === "refresh") return startRefresh();
       if (kind === "clear-filters") return clearFilters();
       if (kind === "sources") return openDrawer("sources");
       if (kind === "help") return openDrawer("help");
@@ -1406,6 +1431,15 @@
     if (e.key.toLowerCase() === "r") startRefresh();
   }
 
+  /** Se une a la actualización en marcha o, si las noticias son viejas, empieza una. */
+  async function refreshIfOld() {
+    try {
+      const job = await api("/api/status");
+      if (job.running) attachToJob(job);
+      else if (!state.digest || digestAgeMinutes() > AUTO_REFRESH_AFTER_MIN) await startRefresh();
+    } catch { /* sin conexión con la app: modo lectura */ }
+  }
+
   // ── Arranque ──────────────────────────────────────────────────────────────
   async function boot() {
     applyTheme(storage.get(KEYS.theme, null));
@@ -1413,26 +1447,24 @@
     bindEvents();
     updateSavedBadge();
     renderFooter();
-    if (!IS_DESKTOP) els.refreshBtn.title = "Traer la última versión publicada";
-    $("config-btn").hidden = !IS_DESKTOP;   // editar la configuración solo tiene sentido en la app
+    if (!CAN_REFRESH) els.refreshBtn.title = "Traer la última versión publicada";
+    $("config-btn").hidden = !CAN_REFRESH;   // en modo solo lectura no hay dónde guardarla
 
     await loadDigest({ quiet: true });
 
+    if (CAN_REFRESH) await refreshIfOld();
     if (IS_DESKTOP) {
-      try {
-        const job = await api("/api/status");
-        if (job.running) attachToJob(job);                       // ya había una en marcha
-        else if (!state.digest || digestAgeMinutes() > AUTO_REFRESH_AFTER_MIN) startRefresh();
-      } catch { /* sin API: modo lectura */ }
       // Latido para que la app sepa que la ventana sigue abierta (modo navegador).
       setInterval(() => { if (!state.job?.running) fetch("/api/status", { cache: "no-store" }).catch(() => {}); }, 20000);
     } else {
       if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
         navigator.serviceWorker.register("sw.js").catch(() => {});
       }
-      // Al volver a la app en el iPhone, trae la última versión si ha pasado un rato.
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden && digestAgeMinutes() > 30) loadDigest({ quiet: true });
+      // Al volver a la app en el iPad o el iPhone, trae la última versión si ha pasado un rato.
+      document.addEventListener("visibilitychange", async () => {
+        if (document.hidden || state.job?.running || digestAgeMinutes() <= 30) return;
+        await loadDigest({ quiet: true });
+        if (IS_SERVER) await refreshIfOld();
       });
     }
 

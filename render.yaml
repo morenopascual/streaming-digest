@@ -1,0 +1,28 @@
+# Versión web en Render: https://render.com/docs/blueprint-spec
+#
+# Plan "free": no cuesta nada, pero la app se duerme a los 15 minutos sin uso (tarda cerca de
+# un minuto en despertar) y al dormirse se pierden los cambios hechos en los ajustes.
+#
+# Para que esté siempre despierta y conserve los ajustes: cambiar plan a 0.5c-512mb,
+# AC2_DATA_DIR a /var/data y quitar la almohadilla de las cuatro líneas de "disk".
+services:
+  - type: web
+    name: ac2ality-digest
+    runtime: python
+    region: frankfurt
+    plan: free
+    buildCommand: pip install -r app_codigo/servidor_web/requirements.txt
+    startCommand: python app_codigo/servidor_web/servidor.py
+    healthCheckPath: /salud
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: AC2_CLAVE        # Render la pide al crear el servicio
+        sync: false
+      - key: AC2_DATA_DIR
+        value: /tmp/ac2ality-digest
+    # disk:
+    #   name: datos
+    #   mountPath: /var/data
+    #   sizeGB: 1

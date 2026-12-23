@@ -41,7 +41,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 APP_NAME = "Ac2ality Digest"
-APP_VERSION = "2.3.0"
+APP_VERSION = "2.4.0"
 
 # ─── Rutas ────────────────────────────────────────────────────────────────────
 

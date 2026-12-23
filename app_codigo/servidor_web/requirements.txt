@@ -1,0 +1,4 @@
+# Versión web (iPad, iPhone, Android y navegador)
+feedparser>=6.0
+tzdata>=2024.1
+certifi>=2024.2
