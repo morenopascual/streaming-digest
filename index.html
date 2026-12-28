@@ -50,6 +50,9 @@ body.select-mode .card:hover{background:#f0f6ff}
 .btn-save:disabled{opacity:.5;cursor:default}
 .toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1c1c1e;color:#fff;padding:10px 20px;border-radius:10px;font-size:14px;font-weight:500;opacity:0;transition:opacity .25s;pointer-events:none;z-index:100;white-space:nowrap}
 .toast.show{opacity:1}
+.site-header{background:#fff;border-bottom:1px solid #e5e5ea;padding:16px 20px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.site-header h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
+.site-header p{font-size:13px;color:#8e8e93;margin-top:3px}
 </style>
 <style>
 /* ── Header layout ── */
@@ -85,7 +88,7 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="site-header">
   <div>
     <h1>Digest Streaming &amp; VOD</h1>
-    <p>25/12/2026 &nbsp;·&nbsp; Atresmedia</p>
+    <p>28/12/2026 &nbsp;·&nbsp; Atresmedia</p>
   </div>
   <div style="display:flex;gap:8px;flex-shrink:0">
     <a href="board.html" class="btn-update" style="background:#f2f2f7;color:#1c1c1e">📋 Tablero</a>
@@ -98,22 +101,28 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
   <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
 </div>
 <div class="toast" id="toast"></div>
+
+<div class="save-bar" id="save-bar">
+  <span class="save-bar-text" id="save-bar-text">0 noticias seleccionadas</span>
+  <button class="btn-save" id="btn-save" onclick="saveToBoard()" disabled>Guardar en tablero →</button>
+</div>
+<div class="toast" id="toast"></div>
 <div class="container">
 
 <div class="section">
 <div class="section-label" style="color:#2980b9">PLATAFORMAS Y SECTOR</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix: 'Bridgerton' S5 — Francesca &amp; Michaela, 13 mayo 2027, 8 episodios de golpe</div>
-<a class="card" href="https://variety.com/2026/tv/news/bridgerton-season-5-first-look-photos-may-release-date-francesca-1236982876/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Netflix: 'Bridgerton' S5 — Francesca &amp; Michaela Stirling, 13 mayo 2027</div>
+<a class="card" href="https://tvnewscheck.com/programming/article/netflix-drops-christmas-day-look-at-bridgerton-season-5-announces-premiere-date/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">'Bridgerton' Season 5 First Look: Francesca and Michaela's Love Story Gets May Release Date, All Episodes Dropping at Once</div>
+<div class="card-title">Netflix Drops Christmas Day Look At 'Bridgerton' Season 5, Announces Premiere Date</div>
 <div class="card-meta">
-<span class="card-source">Variety</span>
+<span class="card-source">TVNewsCheck</span>
 <span class="card-sep">·</span>
-<span class="card-date">25 dic</span>
-<span class="card-url">variety.com/2026/tv/news/bridgerton-season-5-first-look…</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">tvnewscheck.com/programming/article/netflix-drops-chris…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -122,124 +131,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">HBO Max: 'Harry Potter and the Philosopher's Stone' — estrena HOY 25/dic con nuevas escenas</div>
-<a class="card" href="https://variety.com/2026/tv/news/harry-potter-premiere-voldemort-flashback-hermione-parents-1236983042/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">HBO Max: 'Harry Potter and the Philosopher's Stone' — 2.7M UK viewers en Navidad</div>
+<a class="card" href="https://www.broadbandtvnews.com/2026/12/28/harry-potter-attracts-2-7-million-uk-viewers-on-christmas-day/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">'Harry Potter' Premiere Adds Flashback to Voldemort Killing Harry's Parents, Ron and Hermione's Home Lives and More New Scenes</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">25 dic</span>
-<span class="card-url">variety.com/2026/tv/news/harry-potter-premiere-voldemor…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">HBO Max: 'Harry Potter' toma control de la app — tematización Hogwarts en 130 territorios</div>
-<a class="card" href="https://variety.com/2026/tv/global/harry-potter-hbo-max-app-features-profiles-1236984298/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'Harry Potter' Takes Over the HBO Max App With New Features</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">variety.com/2026/tv/global/harry-potter-hbo-max-app-fea…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Crunchyroll, Disney+, Hulu, Netflix: 'One-Punch Man' S3 P2 — 9 enero 2027 (Viz Media)</div>
-<a class="card" href="https://variety.com/2026/tv/news/one-punch-man-season-3-part-2-streaming-homes-outside-japan-1236984228/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">'One-Punch Man' Season 3 Part 2 Lands at Crunchyroll, Disney+, Hulu and Netflix as Viz Media Unveils International Streaming Plans</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">25 dic</span>
-<span class="card-url">variety.com/2026/tv/news/one-punch-man-season-3-part-2-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix: 'Emily in Paris' S6 final — cierre de telenovela francesa tras 6 temporadas</div>
-<a class="card" href="https://variety.com/2026/tv/columns/emily-in-paris-series-finale-review-netflix-1236983207/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Au Revoir, 'Emily in Paris': Why Netflix's Unrepentant Ode to Capitalism Was, Unfortunately, the Show of Our Time</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">variety.com/2026/tv/columns/emily-in-paris-series-final…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Netflix: Gabriel Iglesias lanza 'Lone Star Fluffy' — 10º especial stand-up en San Antonio</div>
-<a class="card" href="https://variety.com/2026/tv/news/gabriel-iglesias-netflix-special-epstein-files-joke-1236984346/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Gabriel Iglesias on His 10th Comedy Special, Staying Out of Politics and His Joke About Being in the Epstein Files</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">variety.com/2026/tv/news/gabriel-iglesias-netflix-speci…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Peacock → NBC: 'The Traitors' S5 + Ariana Grande 'Eternal Sunshine' — difusión enero 2027</div>
-<a class="card" href="https://variety.com/2026/tv/news/ariana-grande-concert-film-traitors-premiere-peacock-nbc-1236984135/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Peacock's 'The Traitors' Season Premiere and Ariana Grande Concert Film to Get Special Airings on NBC</div>
-<div class="card-meta">
-<span class="card-source">Variety</span>
-<span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">variety.com/2026/tv/news/ariana-grande-concert-film-tra…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Canal+: sube precios Francia (+IVA) desde 1 febrero 2027</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/24/canal-to-pass-on-vat-increase-to-french-subscribers/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#2980b9"></div>
-<div class="card-body">
-<div class="card-title">Canal+ to pass on VAT increase to French subscribers</div>
+<div class="card-title">Harry Potter attracts 2.7 million UK viewers on Christmas Day</div>
 <div class="card-meta">
 <span class="card-source">Broadband TV News</span>
 <span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/24/canal-to-pass-on-vat-inc…</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">broadbandtvnews.com/2026/12/28/harry-potter-attracts-2-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -248,16 +149,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">DAZN: explora venta estratégica — negocia con Disney y otros grupos multimedia</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/24/dazn-explores-potential-sale-and-holds-talks-with-disney/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Netflix: 'Emily in Paris' S6 final — cierre tras 6 temporadas</div>
+<a class="card" href="https://variety.com/2026/tv/news/emily-in-paris-series-finale-how-it-ends-1236977331/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">DAZN explores potential sale and holds talks with Disney</div>
+<div class="card-title">'Emily in Paris' Cast on the Happy Couples' Futures, Revisiting 'Touching' Moments and Saying Au Revoir</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/24/dazn-explores-potential-…</span>
+<span class="card-date">26 dic</span>
+<span class="card-url">variety.com/2026/tv/news/emily-in-paris-series-finale-h…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -266,16 +167,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">Disney+ Brasil: InterDigital obliga compensar suscriptores por HDR — fallo inyección nueva</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/24/disney-faces-subscriber-compensation-in-latest-interdigital-patent-ruling/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Prime Video: 'Baawri' — murder mystery hindi con Taapsee Pannu, 8 enero</div>
+<a class="card" href="https://variety.com/2026/tv/news/taapsee-pannu-boss-mother-in-law-sakshi-tanwar-baawri-1236984743/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">Disney+ faces subscriber compensation in latest InterDigital patent ruling</div>
+<div class="card-title">Taapsee Pannu Plays Boss to Mother-in-Law Sakshi Tanwar in Trailer for Prime Video Murder Mystery 'Baawri'</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/24/disney-faces-subscriber-…</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">variety.com/2026/tv/news/taapsee-pannu-boss-mother-in-l…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -284,16 +185,70 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#2980b9">LG Channels + Gracenote + Jascent: pilot descubrimiento IA — clips cortos detectan largometrajes</div>
-<a class="card" href="https://www.broadbandtvnews.com/2026/12/24/lg-channels-to-trial-ai-powered-content-discovery-with-gracenote-and-jascent/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#2980b9">Netflix: 'The Daughter' — body horror film con Lee Sinje y Caitlin Fang, rodaje en Malaysia</div>
+<a class="card" href="https://variety.com/2026/film/news/the-eye-lee-sinje-caitlin-fang-body-horror-the-daughter-1236984954/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#2980b9"></div>
 <div class="card-body">
-<div class="card-title">LG Channels to trial AI-powered content discovery with Gracenote and Jascent</div>
+<div class="card-title">'The Eye' Star Lee Sinje, 'American Girl' Actor Caitlin Fang Reunite for Body Horror Film 'The Daughter,' Now Shooting in Malaysia</div>
 <div class="card-meta">
-<span class="card-source">Broadband TV News</span>
+<span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">broadbandtvnews.com/2026/12/24/lg-channels-to-trial-ai-…</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">variety.com/2026/film/news/the-eye-lee-sinje-caitlin-fa…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">HBO Max: Kit Harington sobre controversia J.K. Rowling — "No quiero entrar en eso"</div>
+<a class="card" href="https://variety.com/2026/tv/news/harry-potter-kit-harington-j-k-rowling-controversy-1236984835/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">Kit Harington Says Controversy Around J.K. Rowling and 'Harry Potter' Is 'Not Something I Really Want to Get Into'</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">variety.com/2026/tv/news/harry-potter-kit-harington-j-k…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">RTVE cierra 2026 en equilibrio presupuestario — segundo año consecutivo</div>
+<a class="card" href="https://www.audiovisual451.com/rtve-cerrara-las-cuentas-de-2026-con-equilibrio-presupuestario/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">RTVE cerrará las cuentas de 2026 con equilibrio presupuestario</div>
+<div class="card-meta">
+<span class="card-source">Audiovisual451</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">audiovisual451.com/rtve-cerrara-las-cuentas-de-2026-con…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#2980b9">RTVE acuerda con Fifty5Blue — 2.5M€ anuales para medición audiencias (5.5% alza)</div>
+<a class="card" href="https://dircomfidencial.com/medios/rtve-acuerda-con-fifty5blue-un-contrato-de-25-me-anuales-para-la-medicion-de-audiencias-20261228-0404/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#2980b9"></div>
+<div class="card-body">
+<div class="card-title">RTVE acuerda con Fifty5Blue un contrato de 2,5 M€ anuales para la medición de audiencias</div>
+<div class="card-meta">
+<span class="card-source">Dircomfidencial</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">dircomfidencial.com/medios/rtve-acuerda-con-fifty5blue-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -307,142 +262,16 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 <div class="section-label" style="color:#e74c3c">MEDIOS Y TELEVISIÓN</div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Paramount+: 'Frisco King' (Samuel L. Jackson) alcanza 4.8M viewers en 3 días — 4º lanzamiento histórico</div>
-<a class="card" href="https://tvnewscheck.com/programming/article/frisco-king-scores-no-4-biggest-paramount-launch-ever-with-4-8m-viewers-in-three-days/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">HBO: 'Harry Potter' divide críticos — "reboot vale la pena" vs "vacío artístico sin justificación"</div>
+<a class="card" href="https://variety.com/2026/tv/news/harry-potter-divides-critics-hbo-series-reviews-1236984662/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">'Frisco King' Scores No. 4 Biggest Paramount+ Launch Ever With 4.8M Viewers In Three Days</div>
-<div class="card-meta">
-<span class="card-source">TVNewsCheck</span>
-<span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">tvnewscheck.com/programming/article/frisco-king-scores-…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Netflix: 'The Gilded Age' S4 final — 5.4M viewers, récord de serie en HBO/HBO Max</div>
-<a class="card" href="https://deadline.com/2026/12/the-gilded-age-season-4-finale-viewership-hbo-1237258147/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'The Gilded Age' Courts Another Series Viewership High For Season 4 Finale</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">deadline.com/2026/12/the-gilded-age-season-4-finale-vie…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Netflix: 'From' cosecha miles de millones vistas — S5 (final) en producción</div>
-<a class="card" href="https://deadline.com/2026/12/harold-perrineau-from-series-netflix-interview-1237246192/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Harold Perrineau Celebrates 'From' Getting Billions Of Views On Netflix; Teases "A Lot Of People Will Die" In Final Season</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">23 dic</span>
-<span class="card-url">deadline.com/2026/12/harold-perrineau-from-series-netfl…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Netflix: 'Nemesis' pierde 4 regulares T1 por recortes presupuestarios para S2</div>
-<a class="card" href="https://deadline.com/2026/12/nemesis-cast-leaving-season-2-budget-cuts-gabrielle-dennis-1237256774/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'Nemesis': Four Cast Members Leaving Ahead Of Season 2 Of Netflix Series Amid Budget Cuts</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">23 dic</span>
-<span class="card-url">deadline.com/2026/12/nemesis-cast-leaving-season-2-budg…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Prime Video: 'The Legend of Vox Machina' T5 (final) → 14 abril 2027</div>
-<a class="card" href="https://deadline.com/gallery/the-legend-of-vox-machina-season-5-release-date-photos/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'The Legend Of Vox Machina' Sets Release Date For Fifth &amp; Final Season; First-Look Photos</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">23 dic</span>
-<span class="card-url">deadline.com/gallery/the-legend-of-vox-machina-season-5…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Skydance / Warner Bros: CEOs anuncian "más cambios" — reestructura 2027 con buyouts + despidos</div>
-<a class="card" href="https://deadline.com/2026/12/skydance-ceos-say-more-change-ahead-at-company-thank-staffers-in-year-end-letter-1237257534/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Skydance CEOs Say "More Change Ahead" At Company, Thank Staffers In Year-End Letter</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">23 dic</span>
-<span class="card-url">deadline.com/2026/12/skydance-ceos-say-more-change-ahea…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Netflix: 'East of Eden' showrunner Zoe Kazan + compositor Laura Karpman crean sonido Steinbeck</div>
-<a class="card" href="https://deadline.com/video/east-of-eden-interview-zoe-kazan-laura-karpman/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">'East Of Eden' Showrunner Zoe Kazan &amp; Composer Laura Karpman On Finding The Sound Of Steinbeck's Family Saga</div>
-<div class="card-meta">
-<span class="card-source">Deadline</span>
-<span class="card-sep">·</span>
-<span class="card-date">23 dic</span>
-<span class="card-url">deadline.com/video/east-of-eden-interview-zoe-kazan-lau…</span>
-<span class="card-ext">↗</span>
-</div>
-</div>
-<div class="card-check"></div>
-</a>
-</div>
-
-<div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Apple TV+: 'Timberlake' — docuserie Justin abre sobre alcohol, infidelidades, DUI 2024</div>
-<a class="card" href="https://variety.com/2026/music/columns/timberlake-finale-review-justin-timberlake-apple-tv-1236984074/" target="_blank" rel="noopener">
-<div class="card-accent" style="background:#e74c3c"></div>
-<div class="card-body">
-<div class="card-title">Why 'Timberlake' Didn't Rescue Justin Timberlake's Problematic Reputation</div>
+<div class="card-title">'Harry Potter' Divides Critics: HBO's Series Is Both a Reboot 'Worth Embracing' and an 'Emotionally, Artistically Empty Void'</div>
 <div class="card-meta">
 <span class="card-source">Variety</span>
 <span class="card-sep">·</span>
-<span class="card-date">23 dic</span>
-<span class="card-url">variety.com/2026/music/columns/timberlake-finale-review…</span>
+<span class="card-date">27 dic</span>
+<span class="card-url">variety.com/2026/tv/news/harry-potter-divides-critics-h…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -451,16 +280,52 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">Deadline Top 10 TV Shows 2026: 'Harry Potter' HBO lideran nuevas producciones del año</div>
-<a class="card" href="https://deadline.com/2026/12/top-10-new-tv-shows-2026-1237257493/" target="_blank" rel="noopener">
+<div class="group-title" style="border-left-color:#e74c3c">J.K. Rowling alaba Paapa Essiedu como Snape — "creé el personaje pero ¿qué sé yo?"</div>
+<a class="card" href="https://variety.com/2026/tv/news/j-k-rowling-praises-pappa-essiedu-snape-harry-potter-1236984567/" target="_blank" rel="noopener">
 <div class="card-accent" style="background:#e74c3c"></div>
 <div class="card-body">
-<div class="card-title">Pass The Clicker, Hold My Beverage: Deadline's Top 10 New TV Shows Of 2026</div>
+<div class="card-title">J.K. Rowling Praises Paapa Essiedu for 'Perfectly' Embodying Severus Snape and Defends His 'Harry Potter' Casting</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">26 dic</span>
+<span class="card-url">variety.com/2026/tv/news/j-k-rowling-praises-pappa-essi…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">HBO: Jason Isaacs reacciona a Johnny Flynn como Lucius Malfoy en 'Harry Potter'</div>
+<a class="card" href="https://www.hollywoodreporter.com/tv/tv-news/jason-isaacs-reacts-johnny-flynn-lucius-malfoy-harry-potter-1236786184/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">How Jason Isaacs Reacted to Johnny Flynn Taking Over Lucius Malfoy in 'Harry Potter' Series</div>
+<div class="card-meta">
+<span class="card-source">The Hollywood Reporter</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">hollywoodreporter.com/tv/tv-news/jason-isaacs-reacts-jo…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">HBO: 'Harry Potter' Voldemort hand actor Ashley Bagley muestra proceso maquillaje</div>
+<a class="card" href="https://deadline.com/2026/12/harry-potter-voldemort-hand-actor-makeup-process-1237258940/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Harry Potter' Voldemort Hand Actor Teases Makeup Process In Behind-The-Scenes Post</div>
 <div class="card-meta">
 <span class="card-source">Deadline</span>
 <span class="card-sep">·</span>
-<span class="card-date">24 dic</span>
-<span class="card-url">deadline.com/2026/12/top-10-new-tv-shows-2026-123725749…</span>
+<span class="card-date">27 dic</span>
+<span class="card-url">deadline.com/2026/12/harry-potter-voldemort-hand-actor-…</span>
 <span class="card-ext">↗</span>
 </div>
 </div>
@@ -469,8 +334,130 @@ body.select-mode .card-check{display:flex;align-items:center;justify-content:cen
 </div>
 
 <div class="group">
-<div class="group-title" style="border-left-color:#e74c3c">ESPN / NBA Christmas: 5 juegos, 13 horas — 140+ rutas transmisión, 3 REMCOs, 2 REMIs</div>
-<a class="card" href="https://tvnewscheck.com/tech/article/nba-on-christmas-day-espn-tips-off-five-game-13-hour-marathon-across-three-time-zones/" target="_blank" rel="no
+<div class="group-title" style="border-left-color:#e74c3c">J.K. Rowling genera rechazo por respuesta a cuenta parodia anti-trans</div>
+<a class="card" href="https://deadline.com/2026/12/jk-rowling-backlash-response-trans-parody-account-1237258919/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">J.K. Rowling Sparks Backlash Over Response To Anti-Trans Parody Account</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">27 dic</span>
+<span class="card-url">deadline.com/2026/12/jk-rowling-backlash-response-trans…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Emma Watson gradúa en Oxford — máster en escritura creativa, lanza Substack poesía</div>
+<a class="card" href="https://deadline.com/2026/12/emma-watson-graduates-oxford-creative-writing-launches-substack-1237259082/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Emma Watson Graduates From Oxford With Creative Writing Master's, Launches Poetry Substack</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">27 dic</span>
+<span class="card-url">deadline.com/2026/12/emma-watson-graduates-oxford-creat…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Marlin 'Boots' Southerland — actor 'Yellowstone' y 'No Country for Old Men', muere a los 80</div>
+<a class="card" href="https://variety.com/2026/tv/news/marlin-boots-southerland-dead-dies-yellowstone-1236985137/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Marlin 'Boots' Southerland, 'Yellowstone' and 'No Country for Old Men' Actor, Dies at 80</div>
+<div class="card-meta">
+<span class="card-source">Variety</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">variety.com/2026/tv/news/marlin-boots-southerland-dead-…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">Deadline Top 10 UK Dramas 2027 — 'The Crown' creator Peter Morgan, 'Doctor Foster' BBC reboot</div>
+<a class="card" href="https://deadline.com/2026/12/uk-tv-dramas-2027-1237233959/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">Ten Buzzy UK Dramas Arriving In 2027, From 'The Crown' Creator's New Netflix Show To The Return Of 'Doctor Foster'</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">deadline.com/2026/12/uk-tv-dramas-2027-1237233959/</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">'Perfectos conocidos' — estreno cines 1 enero, Javier Fesser, Juana Acosta &amp; Ernesto Alterio</div>
+<a class="card" href="https://www.audiovisual451.com/perfectos-conocidos-estreno-en-cines-1-de-enero/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Perfectos conocidos' – estreno en cines 1 de enero</div>
+<div class="card-meta">
+<span class="card-source">Audiovisual451</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">audiovisual451.com/perfectos-conocidos-estreno-en-cines…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e74c3c">'Cervantes en el mundo' — estreno 3 enero La 2, Ken Appledorn, Secuoya Studios</div>
+<a class="card" href="https://www.audiovisual451.com/cervantes-en-el-mundo-estreno-3-de-enero-en-la-2/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e74c3c"></div>
+<div class="card-body">
+<div class="card-title">'Cervantes en el mundo' – estreno 3 de enero en La 2</div>
+<div class="card-meta">
+<span class="card-source">Audiovisual451</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">audiovisual451.com/cervantes-en-el-mundo-estreno-3-de-e…</span>
+<span class="card-ext">↗</span>
+</div>
+</div>
+<div class="card-check"></div>
+</a>
+</div>
+
+</div>
+
+<div class="section">
+<div class="section-label" style="color:#e67e22">CINE Y TAQUILLA</div>
+
+<div class="group">
+<div class="group-title" style="border-left-color:#e67e22">'Dune: Part Three' — fastest en franquicia pasar $100M en IMAX, 10 días, $116M acumulado</div>
+<a class="card" href="https://deadline.com/2026/12/dune-part-three-fastest-in-franchise-to-pass-imax-100-million-mark-1237259206/" target="_blank" rel="noopener">
+<div class="card-accent" style="background:#e67e22"></div>
+<div class="card-body">
+<div class="card-title">'Dune: Part Three' Fastest In Franchise To Pass Imax $100 Million Mark</div>
+<div class="card-meta">
+<span class="card-source">Deadline</span>
+<span class="card-sep">·</span>
+<span class="card-date">28 dic</span>
+<span class="card-url">deadline.com/2026/12/dune-part-three-fastest-in-franchi…</span>
+<span class="card-
 <script>
 /* ── Añadir card-check a todas las cards que no lo tengan ── */
 document.querySelectorAll('.card').forEach(function(card) {
